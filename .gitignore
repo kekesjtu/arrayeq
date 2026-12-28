@@ -1,0 +1,15 @@
+# Task workspace and local outputs
+/.scratch/
+/tmp/
+/release/
+/out/
+/target/
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+
+# Local references, examples and cases
+/comsol_references/
+/examples/
+/cases/
