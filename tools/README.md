@@ -1,4 +1,10 @@
-# 发布工具
+# 维护工具
+
+## Green 系数生成
+
+[green/generate.py](green/README.md) 从单列 Green 反射矩、正方晶格和及接触内解重建面内 X16 与厚向 G4 的展开系数。Rust 的编译、求值、测试和基准均直接使用已收录的系数。
+
+## Windows 发布
 
 `release.ps1` 将 Windows x64 版程序和 Rust 项目打包到 `release/`。需要 Windows、PowerShell 5.1 或更高版本，以及支持 `x86_64-pc-windows-msvc` 的 Rust 和 MSVC 链接器。日常运行已有的 `arrayeq.exe` 无需这些工具。
 

@@ -1,8 +1,10 @@
 # 单胞回归夹具
 
-[TSV](tsv.json) · [C4](c4.json) · [BGA](bga.json) · [闭式和小矩阵对照](../../docs/reference/solder-reduction.md)
+[TSV](tsv.json) · [C4](c4.json) · [BGA](bga.json) · [焊点方法对照](../../docs/reference/solder-reduction.md)
 
-三份文件各含一个 JSON 数组。可按 `case` 选出一条记录，把 `input` 直接交给 CLI。每条输入都完整列出材料常数，单独取出后无需补充材料表。论文原例另见 [cases/](../../cases/README.md)。
+三份单胞文件各含一个 JSON 数组。可按 `case` 选出一条记录，把 `input` 直接交给 CLI。每条输入都完整列出材料常数，单独取出后无需补充材料表。论文原例另见 [cases/](../../cases/README.md)。
+
+[green-axial.json](green-axial.json) 单独保存 550 条厚向连续解参考区间，键为单胞编号，值为 `[下界, 上界]`，单位 W/(m·K)。区间来自[可行试温、守恒试流与方壁能量夹逼](../../docs/reference/solder-green/bounds.md)。这份数据不参与任何模型制表，也不改变 `baseline` 或 `candidate` 的含义。
 
 | 编号中的批次 | TSV | C4 | BGA | 用途 |
 | --- | ---: | ---: | ---: | --- |
@@ -24,7 +26,7 @@
 | `case` | 算例编号，例如 `sn-uf-12` |
 | `input` | 满方阵输入。几何单位 µm。`metal`、`base` 和可选 `liner` 仅指向本条 `materials` 内的 `core` 或 `solder`、`matrix` 和 `shell` |
 | `input.materials` | 解析式和 FEM 都按 `input.metal`、`input.base` 引用的名称读取 `k_w_mk`。TSV 的衬层由 `input.liner` 引用，无衬层时省略 |
-| `baseline` | 满方阵默认算法。TSV 采用四项多极与厚向并联，C4、BGA 采用 [`closed`](../../docs/reference/solder-closed.md) |
+| `baseline` | 固定的回归基线。TSV 对应 `multipole` 与厚向并联，C4、BGA 对应 [`closed`](../../docs/reference/solder-closed.md) |
 | `candidate` | 对照算法。TSV 采用包覆圆柱 MG 与厚向并联，C4、BGA 采用 [`compact`](../../docs/reference/solder-compact.md) |
 | `fem8` / `fem10` | 同一相分布下内置三维显式 FEM 的网格 8 和 10 结果，按实际网格命名 |
 
@@ -80,7 +82,9 @@ $exe = '.\target\release\arrayeq.exe'
 $rows = Get-Content -Raw -Encoding UTF8 tests\fixtures\c4.json | ConvertFrom-Json
 $config = ($rows | Where-Object case -EQ 'sn-uf-12').input
 $config | ConvertTo-Json -Depth 8 -Compress | & $exe -
-$config | Add-Member -NotePropertyName method -NotePropertyValue 'compact'
+$config | Add-Member -NotePropertyName method -NotePropertyValue 'green'
+$config | ConvertTo-Json -Depth 8 -Compress | & $exe -
+$config.method = 'compact'
 $config | ConvertTo-Json -Depth 8 -Compress | & $exe -
 $config.method = 'fem'
 $config | Add-Member -NotePropertyName fem -NotePropertyValue @{ mesh = 8 }
@@ -90,9 +94,13 @@ foreach ($mesh in 8, 10) {
 }
 ```
 
-- `cargo test --release --locked --test fem equivalent_layers_against_explicit_cells` 逐例比较 `auto` 和显式选择的默认方法，另对照 TSV 的 MG。
-- `cargo test --release --locked --test fem compare_solder_methods -- --nocapture` 复算 550 组 `closed` 和 `compact`，对照两档 FEM，分批次输出相对 FEM 10 的平均、P95、最大绝对相对偏差及对应单胞。
+- `cargo test --release --locked --test fem equivalent_layers_against_explicit_cells` 逐例比较 `auto` 与显式默认方法。TSV 对应 `multipole`，C4、BGA 对应 `green`。另对照 TSV 的 MG。
+- `cargo test --release --locked --test fem compare_solder_methods -- --nocapture` 复算 550 组 `closed`、`green` 和 `compact`，对照两档 FEM，分批次输出相对 FEM 10 的平均、P95、最大绝对相对偏差及对应单胞。
+- `cargo test --release --locked --test green` 在夹具之外检查高阶 Green 级数参考点、接触端能量区间、物理极限和分支衔接。
+- `cargo test --release --locked --test fem green_axial_error_against_energy_bounds -- --nocapture` 按试场区间两个端点计算预测的最大可能厚向相对误差。单例、平均、P95 上限分别为 0.04%、0.003%、0.015%。
 - `cargo bench --locked --bench solder` 逐例计时，默认使用 18 条 `bench`，含 FEM 网格 6、8、10。附加 `-- --all-cases` 扩至 550 条，附加 `-- --all-cases --no-fem` 只运行等效模型。
-- `cargo test --release --locked --test fem recompute_all_cells_at_mesh8 -- --ignored` 用网格 8 重新求解所有显式单胞，耗时较长。
+- `cargo test --release --locked --test fem recompute_all_cells_at_mesh8 -- --ignored --nocapture` 用网格 8 复算全部 664 个单胞。最多并发求解 4 个单胞，每批显示进度。基准计时仍逐例串行。
 
-逐方向以 `fem10` 为参照，默认算法、对照算法和网格 8 的回归余量为各自记录偏差加 0.01 个百分点，允许结果向细网格解靠近。焊点另设相对 FEM 10 的偏差上限，`closed` 的面内和厚向分别为 2% 和 1.5%，`compact` 分别为 0.25% 和 0.4%。这些阈值用于本组回归。
+逐方向以 `fem10` 为参照，`baseline`、`candidate` 和 `fem8` 对应方法的回归余量为各自记录偏差加 0.01 个百分点，允许结果向细网格解靠近。焊点另设相对 FEM 10 的偏差上限，`closed` 的面内和厚向分别为 2% 和 1.5%，`compact` 分别为 0.25% 和 0.4%。这些阈值用于本组回归。
+
+满方阵焊点的新默认方法 `green` 从每条 `input` 现场计算，原夹具仍用 `baseline` 检查显式 `closed`。`green` 面内和厚向的单例上限分别为 0.04% 和 0.30%，全组平均上限为 0.001% 和 0.01%，P95 上限为 0.003% 和 0.04%。这些都是相对 FEM 10 的回归容差，包含网格误差。见[小接触圆的网格敏感性](../../docs/reference/solder-reduction.md)。

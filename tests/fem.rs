@@ -92,7 +92,11 @@ fn representative_cells_match_fine_mesh_and_preserve_storage() {
         if cfg.kind == LayerType::Tsv {
             assert!((p.kz / fast.kz - 1.0).abs() < 0.00001, "{name} 厚向并联");
         } else {
-            for (method, limit) in [(Method::Closed, 0.002), (Method::Compact, 0.001)] {
+            for (method, limit) in [
+                (Method::Closed, 0.002),
+                (Method::Green, 0.001),
+                (Method::Compact, 0.001),
+            ] {
                 let result = sample.solve(method);
                 assert!(
                     (result.kx / sample.fem10.kx - 1.0).abs() < limit,
@@ -115,11 +119,11 @@ fn equivalent_layers_against_explicit_cells() {
         let auto = c.solve(Method::Auto);
         let expected = match c.input.kind {
             LayerType::Tsv => Method::Multipole,
-            LayerType::C4 | LayerType::Bga => Method::Closed,
+            LayerType::C4 | LayerType::Bga => Method::Green,
         };
         assert_eq!(auto, c.solve(expected), "{} 默认分派", c.case);
-        c.compare("auto", auto, c.baseline);
         if c.input.kind == LayerType::Tsv {
+            c.compare("multipole", auto, c.baseline);
             c.compare("mg", c.solve(Method::Mg), c.candidate);
         }
     }
@@ -128,7 +132,21 @@ fn equivalent_layers_against_explicit_cells() {
 #[test]
 #[ignore = "用网格 8 复算全部单胞，与网格 10 对照，建议使用 release 模式"]
 fn recompute_all_cells_at_mesh8() {
-    for c in cells() {
-        c.compare("fem8", c.solve(Method::Fem), c.fem8);
+    // 独立单胞可并发复算。限制并发量，避免多份稀疏分解同时占用过多内存。
+    let cases: Vec<_> = cells().collect();
+    let workers = std::thread::available_parallelism().map_or(1, |n| n.get().min(4));
+    let mut completed = 0;
+    for batch in cases.chunks(40) {
+        std::thread::scope(|scope| {
+            for chunk in batch.chunks(batch.len().div_ceil(workers)) {
+                scope.spawn(move || {
+                    for c in chunk {
+                        c.compare("fem8", c.solve(Method::Fem), c.fem8);
+                    }
+                });
+            }
+        });
+        completed += batch.len();
+        println!("网格 8 已复算 {completed} / {} 组单胞", cases.len());
     }
 }

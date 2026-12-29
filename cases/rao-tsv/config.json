@@ -1,0 +1,10 @@
+{
+  "type": "tsv",
+  "diameter_um": 16,
+  "liner_thickness_um": 1,
+  "pitch_um": 40,
+  "height_um": 40,
+  "metal": "cu",
+  "liner": "oxide",
+  "base": "si"
+}

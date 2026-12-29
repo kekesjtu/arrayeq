@@ -1,0 +1,7 @@
+{
+  "type": "bga",
+  "diameter_um": 500,
+  "pitch_um": 800,
+  "height_um": 400,
+  "method": "auto"
+}

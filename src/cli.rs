@@ -15,9 +15,10 @@ use crate::{LayerType, Method, equivalent, parse};
 #[command(
     version,
     about = "从 TSV、C4 或 BGA 单层 JSON 计算 kx、ky、kz、density、specific_heat",
-    after_help = r#"满方阵 C4/BGA 默认使用 closed，可设置 "method": "compact" 或 "method": "fem" 对照。
+    after_help = r#"满方阵 C4/BGA 默认使用 green（面内 X16、厚向 G4）。
+可设置 "method": "closed" 复现原默认结果，也可选 compact 或 fem 对照。
 满方阵 TSV 默认使用 multipole。非满布或只给总数与面积时默认使用 mg。
-示例  arrayeq examples/c4_fem.json -o out/c4.json"#
+示例  arrayeq examples/c4.json -o out/c4.json"#
 )]
 struct Args {
     /// UTF-8 配置文件，传入 - 或省略时读取标准输入

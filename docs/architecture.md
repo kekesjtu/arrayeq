@@ -14,6 +14,7 @@
 | `equivalence` | 调用选定的导热模型，合并热导率、密度和比热 |
 | `tsv`、`solder` | 分别实现同心柱和双侧截球的导热模型 |
 | `solder/closed` | 沿高度解析积分圆片多极项，用薄层和球链极限近似三维耦合。`moments` 和 `square` 在编译期分别生成球链矩和方阵系数 |
+| `solder/green` | `lateral` 求面内 X16，`narrow` 处理窄隙，`axial` 求厚向 G4。`coefficients` 存离线展开系数，编入程序 |
 | `solder/compact` | 分开计算两相能量，局部消元后解面内五阶、厚向四阶界面系统 |
 | `math` | 公用的二维 MG、定阶积分和串并联截面计算 |
 | `fem` | 校验精算选项，按几何确定 1/8 单胞的归一化半高，求解两个方向，按需复算粗网格 |
@@ -23,9 +24,11 @@
 
 ## 数据流与接口
 
-输入字节经 UTF-8 BOM 处理、JSON 解码、材料和几何校验后，得到无量纲的截面比例和体积分数。`equivalent` 统一计算质量与储热。省略 `method` 时按 `auto` 处理。给定节距的满方阵中，TSV 采用 `multipole`，C4、BGA 采用 `closed`。只有数量与面积或填位率不足 1 时采用 `mg`。
+输入字节经 UTF-8 BOM 处理、JSON 解码、材料和几何校验后，得到无量纲的截面比例和体积分数。`equivalent` 统一计算质量与储热。省略 `method` 时按 `auto` 处理。给定节距的满方阵中，TSV 采用 `multipole`，C4、BGA 采用 `green`。只有数量与面积或填位率不足 1 时采用 `mg`。
 
-`closed` 和 `compact` 共用截球绝热形状因子，分别用标量公式和分块变分近似计算有限基体的影响。`Method::Fem` 将同一几何、材料以及 `FemOptions` 交给内置单胞求解器，由 `faer` 执行稀疏线性代数。最后检查五个输出值并序列化。完整约定见[命令行及 JSON](arrayeq使用说明/cli-interface.md)和[单胞 FEM](arrayeq使用说明/fem.md)。
+`closed` 和 `compact` 共用截球绝热形状因子，分别用标量公式和分块变分近似计算有限基体的影响。`Method::Green` 从同一几何与材料构造两方向共用的反差变量，分别求出标量响应，检查调和与算术界。[制表工具](../tools/green/README.md)只在重算展开系数时使用。
+
+`Method::Fem` 将同一几何、材料以及 `FemOptions` 交给内置单胞求解器，由 `faer` 执行稀疏线性代数。最后检查五个输出值并序列化。完整约定见[命令行及 JSON](arrayeq使用说明/cli-interface.md)和[单胞 FEM](arrayeq使用说明/fem.md)。
 
 ## 架构约束
 

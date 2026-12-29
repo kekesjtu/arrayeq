@@ -1,0 +1,9 @@
+{
+  "type": "c4",
+  "diameter_um": 90,
+  "pitch_um": 200,
+  "height_um": 70,
+  "metal": "sn63",
+  "base": "li_uf",
+  "method": "compact"
+}

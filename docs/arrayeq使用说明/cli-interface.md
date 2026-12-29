@@ -120,7 +120,7 @@ C4 和 BGA 的 `diameter_um` 填**焊后最大横径** $D$，沿焊点中部最�
 }
 ```
 
-焊点的 `closed`、`compact`、MG 和分片对照法要求焊料导热率不低于基体。`volume` 和 `fem` 无此限制。没有衬层的 TSV 无需指定 `liner`。
+焊点的 `closed`、`green`、`compact`、MG 和分片对照法要求焊料导热率不低于基体。`volume` 和 `fem` 无此限制。没有衬层的 TSV 无需指定 `liner`。
 
 ## 4　算法选择
 
@@ -128,11 +128,12 @@ C4 和 BGA 的 `diameter_um` 填**焊后最大横径** $D$，沿焊点中部最�
 
 | `method` | 面内 | 厚向 | 适用对象 |
 | --- | --- | --- | --- |
-| `auto` | 满方阵 TSV 用 `multipole`，满方阵焊点用 `closed`，其他布局用 `mg` | TSV 面积并联，满方阵焊点用 `closed`，其余焊点用两界调和估计 | 全部 |
+| `auto` | 满方阵 TSV 用 `multipole`，满方阵焊点用 `green`，其他布局用 `mg` | TSV 面积并联，满方阵焊点用 `green`，其余焊点用两界调和估计 | 全部 |
 | `fem` | 三维六面体单胞，沿 x 加载，`ky = kx` | 同一几何沿 z 加载 | 全部，非满布时按等效方阵近似 |
 | `multipole` | 同心柱 1、3、5、7 阶多极展开 | 面积并联 | 仅给出节距且满布的 TSV |
 | `rayleigh` | 分片 Rayleigh，16 点 Gauss–Legendre 积分 | 两界调和估计 | 仅给出节距且满布的 C4 和 BGA |
 | `closed` | 方阵多极有限和、三维偶极近似 | 绝热形状因子和有限反差闭式延拓 | 仅给出节距且满布的 C4 和 BGA |
+| `green` | X16 总次数展开和窄隙延拓 | G4 接触内解和方阵四通道传播 | 仅给出节距且满布的 C4 和 BGA |
 | `compact` | 五阶界面方程 | 两相分别消元，四阶界面方程 | 仅给出节距且满布的 C4 和 BGA |
 | `mg` | TSV 包覆圆柱 MG，焊点分片 MG 闭式 | TSV 面积并联，焊点两界调和估计 | 全部 |
 | `volume` | 真实体积分数算术平均 | 同面内，三轴相等 | 全部，作基线 |
@@ -144,7 +145,25 @@ C4 和 BGA 的 `diameter_um` 填**焊后最大横径** $D$，沿焊点中部最�
 
 ### 焊点的默认算法与对照
 
-给出节距且满布的 C4 或 BGA，省略 `method`、指定 `"method": "auto"` 和指定 `"method": "closed"` 三种写法等价。`closed` 直接求值，无需数值积分或矩阵分解。对密排或接触圆很小的焊点，可换成 `"method": "compact"` 作对照，只需固定阶数积分和不超过五阶的线性方程。两者均要求焊料热导率不低于基体，均不接受 `fem` 设置。误差分布与计时见[截球算法对照](../reference/solder-reduction.md)。
+给出节距且满布的 C4 或 BGA，省略 `method`、指定 `"method": "auto"` 和指定 `"method": "green"` 三种写法等价，均采用面内 X16 和厚向 G4。无需指定展开阶数。
+
+要复现原默认导热率，可显式选择 [`"method": "closed"`](../../examples/c4_closed.json)。`green` 和 `closed` 运行时均无需数值积分或矩阵分解。[`"method": "compact"`](../../examples/c4_compact.json) 提供定阶积分与最高五阶线性方程的交叉检查。以上三种方法均不接受 `fem` 设置。
+
+下例[显式指定 `green`](../../examples/c4_green.json)。将 `type` 改为 `bga` 同样适用。省略 `occupancy` 或置为 1，必须给出 `pitch_um`。即使面密度相同，也不能用 `count` 和 `area_mm2` 代替真实节距。
+
+```json
+{
+  "type": "c4",
+  "diameter_um": 90,
+  "height_um": 70,
+  "pitch_um": 200,
+  "metal": "sn63",
+  "base": "li_uf",
+  "method": "green"
+}
+```
+
+此例得到 `kx = ky ≈ 0.262363485`、`kz ≈ 5.607063712` W/(m·K)。密度和比热仍按真实体积分数与质量计算。`green` 只给整层物性，计算超出物理范围时报错。接近横向相切或接触圆极小时请参阅[近似范围](../reference/solder-green.md)和[精度与计时](../reference/solder-reduction.md)。
 
 ### 可选单胞精算
 
@@ -171,9 +190,9 @@ C4 和 BGA 的 `diameter_um` 填**焊后最大横径** $D$，沿焊点中部最�
 
 ```json
 {
-  "kx": 0.26246569943555154,
-  "ky": 0.26246569943555154,
-  "kz": 5.608757625229007,
+  "kx": 0.26236348481326827,
+  "ky": 0.26236348481326827,
+  "kz": 5.607063712060975,
   "density": 2044.361278441237,
   "specific_heat": 747.858230134498
 }

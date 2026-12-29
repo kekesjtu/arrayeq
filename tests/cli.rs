@@ -65,8 +65,8 @@ fn pipe_accepts_bom_and_emits_only_five_named_numbers() {
 }
 
 #[test]
-fn full_square_solder_defaults_to_closed() {
-    for kind in ["c4", "bga"] {
+fn full_square_solder_defaults_to_green_and_accepts_alternatives() {
+    for kind in ["c4", "bump", "bga"] {
         let mut input = serde_json::json!({
             "type":kind, "pitch_um":200, "diameter_um":90, "height_um":70
         });
@@ -74,15 +74,40 @@ fn full_square_solder_defaults_to_closed() {
         let default = run(&input);
         success(&default);
         let baseline = properties(&default.stdout);
-        for method in ["auto", "closed"] {
+        for method in ["auto", "green"] {
             input["method"] = serde_json::json!(method);
             let output = run(&input);
             success(&output);
             assert_eq!(properties(&output.stdout), baseline, "{kind} {method}");
         }
+        for method in ["closed", "compact"] {
+            input["method"] = serde_json::json!(method);
+            let output = run(&input);
+            success(&output);
+            let alternate = properties(&output.stdout);
+            assert_ne!(alternate["kx"], baseline["kx"], "{kind} {method}");
+            assert_ne!(alternate["kz"], baseline["kz"], "{kind} {method}");
+            assert_eq!(alternate["density"], baseline["density"]);
+            assert_eq!(alternate["specific_heat"], baseline["specific_heat"]);
+        }
         input["method"] = serde_json::json!("ritz");
         failure(&run(&input), "method");
     }
+}
+
+#[test]
+fn green_solves_the_two_directions_in_one_call() {
+    let out = pipe(
+        &["-"],
+        br#"{"type":"c4","diameter_um":90,"height_um":70,"pitch_um":200,
+        "metal":"sn63","base":"li_uf","method":"green"}"#,
+    );
+    success(&out);
+    let v = properties(&out.stdout);
+    assert_eq!(v["kx"], v["ky"]);
+    // 相同物理输入下，分别由独立的 X16 和 G4 程序求得。
+    assert!((v["kx"].as_f64().unwrap() - 0.262363484813).abs() < 1e-10);
+    assert!((v["kz"].as_f64().unwrap() - 5.607063712061).abs() < 1e-9);
 }
 
 #[test]

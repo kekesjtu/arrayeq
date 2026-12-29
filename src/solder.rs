@@ -2,6 +2,7 @@
 
 pub(crate) mod closed;
 pub(crate) mod compact;
+pub(crate) mod green;
 
 use crate::geometry::Geometry;
 use crate::material::Phases;

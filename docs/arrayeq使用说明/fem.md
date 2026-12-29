@@ -4,7 +4,7 @@
 
 ## 1　如何调用
 
-对原有 TSV、C4 或 BGA 输入，增加一项 `"method": "fem"` 即可。省略 `method` 时，满方阵 TSV 使用 `multipole`，满方阵 C4、BGA 使用 `closed`。两种方式共用几何、材料、密度和比热。程序在内存中建网并求解，不需要材料分布图、网格文件、Python 或外部有限元软件。
+对原有 TSV、C4 或 BGA 输入，将 `method` 设为 `"fem"` 即可。省略 `method` 时，满方阵 TSV 使用 `multipole`，满方阵 C4、BGA 使用 [`green`](../reference/solder-green.md)，其他布局使用 `mg`。快速算法与 FEM 共用几何、材料、密度和比热。程序在内存中建网并求解，不需要材料分布图、网格文件、Python 或外部有限元软件。
 
 ```json
 {

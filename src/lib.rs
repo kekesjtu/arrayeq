@@ -6,6 +6,21 @@
 //! assert!((layer.kz - 175.2024453).abs() < 1e-6);
 //! # Ok::<(), anyhow::Error>(())
 //! ```
+//!
+//! 满方阵 C4、BGA 默认使用 Green 近似。可在同一份输入上切换算法，复用几何和材料。
+//!
+//! ```
+//! use arrayeq::{Method, equivalent, parse};
+//!
+//! let mut cfg = parse(br#"{"type":"c4","diameter_um":90,"pitch_um":200,"height_um":70}"#)?;
+//! let layer = equivalent(&cfg)?;
+//! cfg.method = Method::Green;
+//! assert_eq!(layer, equivalent(&cfg)?);
+//! cfg.method = Method::Closed;
+//! let previous = equivalent(&cfg)?;
+//! assert_eq!(layer.density, previous.density);
+//! # Ok::<(), anyhow::Error>(())
+//! ```
 
 pub mod cli;
 pub mod config;

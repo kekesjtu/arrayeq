@@ -84,15 +84,15 @@ fn tsv_scale_and_height_are_irrelevant_for_intrinsic_k() {
 }
 
 #[test]
-fn li_microbump_defaults_to_closed() {
+fn li_microbump_defaults_to_green() {
     let mut input = li1();
     let out = solve(input.clone());
-    near(out.kx, 0.26246569943555154);
+    near(out.kx, 0.26236348481326827);
     near(out.ky, out.kx);
-    near(out.kz, 5.608757625229007);
+    near(out.kz, 5.607063712060975);
     near(out.density, 2044.361278441237);
     near(out.specific_heat, 747.858230134498);
-    input["method"] = json!("closed");
+    input["method"] = json!("green");
     same(out, solve(input));
 }
 
@@ -107,7 +107,7 @@ fn joint_models_recover_uniform_material_and_first_order_volume_average() {
     });
     let delta = 1e-5;
     let fraction = FRAC_PI_4 * 0.8_f64.powi(2) * (1.0 - 0.9_f64.powi(2) / 3.0);
-    for method in ["auto", "closed", "compact"] {
+    for method in ["auto", "closed", "green", "compact"] {
         input["method"] = json!(method);
         input["materials"]["solder"]["k_w_mk"] = json!(1.0);
         let uniform = solve(input.clone());
@@ -128,7 +128,7 @@ fn joint_models_recover_uniform_material_and_first_order_volume_average() {
 }
 
 #[test]
-fn closed_thin_joint_has_the_transverse_and_axial_limits_of_a_cylinder() {
+fn thin_joint_approaches_the_transverse_and_axial_limits_of_a_cylinder() {
     let mut input = json!({
         "type":"c4","method":"closed","diameter_um":60,"pitch_um":200,"height_um":0.00006,
         "metal":"solder","base":"matrix","materials":{
@@ -137,6 +137,8 @@ fn closed_thin_joint_has_the_transverse_and_axial_limits_of_a_cylinder() {
         }
     });
     let disk = solve(input.clone());
+    input["method"] = json!("green");
+    let green = solve(input.clone());
     // 用独立的四项圆柱多极展开核对薄层极限。此处选择稀疏阵列，使高阶余项很小。
     input["type"] = json!("tsv");
     input["method"] = json!("multipole");
@@ -144,13 +146,16 @@ fn closed_thin_joint_has_the_transverse_and_axial_limits_of_a_cylinder() {
     let cylinder = solve(input);
     near(disk.kx, cylinder.kx);
     near(disk.kz, cylinder.kz);
+    // G4 保留并联极限，X16 的二维圆柱极限仍有有限参数投影误差。
+    near(green.kz, cylinder.kz);
+    assert!((green.kx / cylinder.kx - 1.0).abs() < 1e-6);
 }
 
 #[test]
 fn reduced_models_preserve_scale_and_heat_storage() {
     let mut cfg = parse(&serde_json::to_vec(&li1()).unwrap()).unwrap();
     let original = equivalent(&cfg).unwrap();
-    for method in [Method::Closed, Method::Compact] {
+    for method in [Method::Closed, Method::Green, Method::Compact] {
         cfg.method = method;
         let p = equivalent(&cfg).unwrap();
         assert_eq!(p.density, original.density);
@@ -164,13 +169,13 @@ fn reduced_models_preserve_scale_and_heat_storage() {
 }
 
 #[test]
-fn fan_bga_and_user_defined_materials() {
+fn fan_bga_defaults_to_green_with_named_or_custom_materials() {
     let mut input =
         json!({"type":"bga","diameter_um":800,"pitch_um":1500,"height_um":580,"metal":"sn63"});
     let fan = solve(input.clone());
-    near(fan.kx, 0.038731366359217916);
-    near(fan.kz, 8.293871368644835);
-    input["method"] = json!("closed");
+    near(fan.kx, 0.038709510094708154);
+    near(fan.kz, 8.291705453898599);
+    input["method"] = json!("green");
     same(fan, solve(input.clone()));
     input["metal"] = json!("焊料");
     input["materials"] =
@@ -197,27 +202,36 @@ fn unknown_layout_and_incomplete_population_switch_to_mg() {
     // 100 个 / 64 mm² 对应 800 µm 的有效节距。
     for kind in ["c4", "bga"] {
         let mut pitch = json!({"type":kind,"diameter_um":500,"pitch_um":800,"height_um":400});
-        pitch["method"] = json!("closed");
-        let closed = solve(pitch.clone());
+        pitch["method"] = json!("green");
+        let green = solve(pitch.clone());
         pitch["method"] = json!("auto");
         pitch["occupancy"] = json!(1.0);
-        same(solve(pitch.clone()), closed);
+        same(solve(pitch.clone()), green);
 
         pitch["method"] = json!("mg");
         let mg = solve(pitch);
         let count =
             json!({"type":kind,"diameter_um":500,"count":100,"area_mm2":64,"height_um":400});
         let partial = json!({"type":kind,"diameter_um":500,"pitch_um":600,"occupancy":0.5625,"height_um":400});
-        same(solve(count), mg);
-        same(solve(partial), mg);
+        for mut cfg in [count, partial] {
+            same(solve(cfg.clone()), mg);
+            cfg["method"] = json!("auto");
+            same(solve(cfg), mg);
+        }
     }
     let mut m = tsv();
     m["method"] = json!("mg");
+    let mg = solve(m);
     same(
-        solve(m),
+        mg,
         solve(
             json!({"type":"tsv","diameter_um":16,"liner_thickness_um":1,"count":625,"area_mm2":1}),
         ),
+    );
+    same(
+        mg,
+        solve(json!({"type":"tsv","diameter_um":16,"liner_thickness_um":1,
+        "pitch_um":20,"occupancy":0.25,"method":"auto"})),
     );
 }
 
@@ -282,6 +296,8 @@ fn uniform_material_limit_and_named_overrides() {
 fn comparison_methods_follow_their_distinct_heat_paths() {
     let mut config = parse(&serde_json::to_vec(&li1()).unwrap()).unwrap();
     for (method, x, z) in [
+        (Method::Closed, 0.26246569943555154, 5.608757625229007),
+        (Method::Compact, 0.26241476229551036, 5.608917825301581),
         (Method::Rayleigh, 0.25813892406327676, 5.634340174706682),
         (Method::Mg, 0.258131011148763, 5.63434017470668),
         (
@@ -314,7 +330,7 @@ fn comparison_methods_follow_their_distinct_heat_paths() {
 fn thin_and_small_contact_limits_stay_physical() {
     for h in [1e-7, 1., 99., 99.99999] {
         let volume_bound = 0.0261 + (58.7 - 0.0261) * FRAC_PI_4 * 0.25 * (1. - h * h / 30000.);
-        for method in ["auto", "compact", "closed"] {
+        for method in ["auto", "compact", "closed", "green"] {
             let result = solve(json!({"type":"bga","diameter_um":100,"height_um":h,
                                       "pitch_um":200,"method":method}));
             for k in [result.kx, result.kz] {

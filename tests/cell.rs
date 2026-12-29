@@ -62,16 +62,19 @@ fn straight_tsv_is_independent_of_height() {
 #[ignore = "高径比截球三档网格收敛，建议使用 release 模式"]
 fn nearly_spherical_joint_resolves_a_small_contact() {
     let data = input(json!({"type":"bga","diameter_um":500,"pitch_um":800,"height_um":495}));
+    let green = equivalent(&data).unwrap();
     let coarse = cell(data.clone(), 6);
     let mid = cell(data.clone(), 8);
     let fine = cell(data, 10);
     println!(
-        "H/D=0.99, mesh 6/8/10: kz = {:.8} / {:.8} / {:.8}",
-        coarse.kz, mid.kz, fine.kz
+        "H/D=0.99, mesh 6/8/10, green, kz = {:.8} / {:.8} / {:.8} / {:.8}",
+        coarse.kz, mid.kz, fine.kz, green.kz
     );
     close(coarse.kz, mid.kz, 0.002);
     close(mid.kz, fine.kz, 0.001);
     close(mid.kx, fine.kx, 0.00001);
+    close(green.kx, fine.kx, 0.0001);
+    close(green.kz, fine.kz, 0.001);
 }
 
 #[test]

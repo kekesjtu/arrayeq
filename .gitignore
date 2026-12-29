@@ -9,7 +9,30 @@
 .DS_Store
 Thumbs.db
 
-# Local references, examples and cases
+# Offline coefficient generator
+/tools/green/__pycache__/
+
+# Local references
 /comsol_references/
-/examples/
-/cases/
+
+# Track the documented inputs only. Other local examples and cases stay private.
+/examples/*
+!/examples/tsv.json
+!/examples/tsv_fem.json
+!/examples/c4.json
+!/examples/c4_count.json
+!/examples/c4_materials.json
+!/examples/c4_green.json
+!/examples/c4_closed.json
+!/examples/c4_compact.json
+!/examples/c4_fem.json
+!/examples/bga.json
+!/examples/bga_fem.json
+/cases/**
+!/cases/README.md
+!/cases/rao-tsv/
+!/cases/rao-tsv/config.json
+!/cases/li-c4/
+!/cases/li-c4/config.json
+!/cases/fan-bga/
+!/cases/fan-bga/config.json

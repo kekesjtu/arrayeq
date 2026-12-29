@@ -121,7 +121,7 @@ impl Geometry {
         match input.method {
             Method::Auto if !self.full_square => Ok(Method::Mg),
             Method::Auto if tsv => Ok(Method::Multipole),
-            Method::Auto => Ok(Method::Closed),
+            Method::Auto => Ok(Method::Green),
             Method::Multipole if !tsv || !self.full_square => {
                 bail!("multipole 仅适用于给定 pitch_um 的满方阵 TSV")
             }
@@ -133,6 +133,9 @@ impl Geometry {
             }
             Method::Closed if tsv || !self.full_square => {
                 bail!("closed 仅适用于给定 pitch_um 的满方阵 C4 / BGA")
+            }
+            Method::Green if tsv || !self.full_square => {
+                bail!("green 仅适用于给定 pitch_um 的满方阵 C4 / BGA")
             }
             Method::Li2022 if tsv => bail!("li2022 仅适用于 C4 / BGA 截球"),
             method => Ok(method),

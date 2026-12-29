@@ -52,6 +52,11 @@ fn reject_unphysical_joints_and_incompatible_methods() {
         (json!({"method":"multipole"}), "multipole"),
         (json!({"method":"rayleigh","occupancy":0.85}), "rayleigh"),
         (json!({"method":"closed","fem":{"mesh":6}}), "method=fem"),
+        (json!({"method":"green","fem":{"mesh":6}}), "method=fem"),
+        (json!({"method":"green","occupancy":0.85}), "green"),
+        (json!({"method":"green","occupancy":0.0}), "green"),
+        (json!({"type":"tsv","method":"green"}), "green"),
+        (json!({"base":"cu","method":"green"}), "metal"),
         (json!({"method":"compact","fem":{"mesh":6}}), "method=fem"),
         (json!({"method":"compact","occupancy":0.85}), "compact"),
         (json!({"type":"tsv","method":"compact"}), "compact"),
@@ -76,7 +81,7 @@ fn reject_unphysical_joints_and_incompatible_methods() {
         json!({"type":"tsv","diameter_um":4,"count":12,"area_mm2":1,"method":"multipole"}),
         "multipole",
     );
-    for method in ["closed", "compact"] {
+    for method in ["closed", "green", "compact"] {
         reject(
             json!({"type":"bga","diameter_um":500,"height_um":400,"count":100,"area_mm2":64,"method":method}),
             method,

@@ -1,0 +1,15 @@
+{
+  "type": "c4",
+  "diameter_um": 90,
+  "height_um": 70,
+  "pitch_um": 200,
+  "metal": "sn63",
+  "base": "underfill_a",
+  "materials": {
+    "underfill_a": {
+      "k_w_mk": 0.2,
+      "density_kg_m3": 1120,
+      "specific_heat_j_kgk": 1400
+    }
+  }
+}

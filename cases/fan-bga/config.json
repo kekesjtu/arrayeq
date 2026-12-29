@@ -1,0 +1,8 @@
+{
+  "type": "bga",
+  "diameter_um": 800,
+  "pitch_um": 1500,
+  "height_um": 580,
+  "metal": "sn63",
+  "base": "air"
+}
