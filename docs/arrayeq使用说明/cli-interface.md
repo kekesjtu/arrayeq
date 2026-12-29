@@ -48,14 +48,13 @@ Get-Content -Raw -Encoding utf8 examples\c4.json | .\target\release\arrayeq.exe 
 | 字段 | 适用范围 | 约定 |
 | --- | --- | --- |
 | `type` | 必填 | `tsv`、`c4` 或 `bga`。另接受 `bump` 作为 `c4` 的别名 |
-| `diameter_um` | 必填 | TSV 的芯径，或焊点按 `diameter_kind` 定义的直径，µm，正数 |
+| `diameter_um` | 必填 | TSV 填芯径，C4 和 BGA 填[焊后最大横径](#焊点尺寸)。单位 µm，正数 |
 | `pitch_um` | 节距模式 | 两个中心间距，µm，正数。假设正方阵列。与 `count`、`area_mm2` 互斥 |
 | `occupancy` | 仅节距模式可选 | 填位率，取 0 到 1，默认 1。已知 80% 有球时填 0.8 |
 | `count` | 总数模式 | 实际互连数量，非负整数，最大 $2^{53}$。与 `area_mm2` 成对出现 |
 | `area_mm2` | 总数模式 | 等效层的整个覆盖面积，mm²，正数。应包含准备一起均质化的空白区域 |
-| `liner_thickness_um` | TSV | 单侧径向衬层厚度，µm，非负。显式 0 表示无衬层。缺省按 0 计算并向 stderr 提示 |
+| `liner_thickness_um` | TSV | 单侧径向衬层厚度，µm，非负。芯径加两侧衬层厚度须小于节距。显式 0 表示无衬层。缺省按 0 计算并向 stderr 提示 |
 | `height_um` | C4、BGA 必填 | 回流后的实际层高，µm，正数。直壁 TSV 可省略，高度不影响等温工况的整层导热率 |
-| `diameter_kind` | 仅 C4、BGA 可选 | `max`（默认）、`preform` 或 `contact`，详见下表 |
 | `metal`、`base`、`liner` | 可选 | 引用材料名。`liner` 只在 TSV 单侧厚度为正时有效 |
 | `materials` | 可选 | 本层自定义材料字典，同名定义优先于内置常数 |
 | `method` | 可选 | 默认 `auto`。见第 4 节 |
@@ -75,17 +74,15 @@ Get-Content -Raw -Encoding utf8 examples\c4.json | .\target\release\arrayeq.exe 
 }
 ```
 
-### 如何选焊球直径
+### 焊点尺寸
 
-设输入的 `diameter_um` 为 $d$，焊后层高为 $H$，模型所需的焊后最大径为 $D$。
+C4 和 BGA 的 `diameter_um` 填**焊后最大横径** $D$，沿焊点中部最宽处量取。`height_um` 填上下接触面之间的距离 $H$。回流前球径、焊盘外径和接触圆直径都不能直接代入 `diameter_um`。
 
-| `diameter_kind` | 输入直径含义 | 换算 |
-| --- | --- | --- |
-| `max` | 回流后中部最大横径 | $D=d$ |
-| `preform` | 回流前完整球料的直径 | $D=\sqrt{2d^3/(3H)+H^2/3}$，假设没有额外焊膏、损失或空洞 |
-| `contact` | 上下等大的实际润湿接触圆直径 | $D=\sqrt{d^2+H^2}$。铜焊盘外径只有在与接触圆相同时才可直接使用 |
+![BGA 单胞剖面，焊后最大横径 500 µm，层高 400 µm，节距 800 µm，推算接触圆直径 300 µm](images/solder-joint.svg)
 
-几何要求为 $0<H<D<p$。总数模式取等效节距。给填位率时仍须满足实际节距大于最大径。若标注直径等于层高，应先核对规格书口径。完整球与平面只在点上相切，本模型要求有限的接触圆。TSV 另要求芯径加两侧衬层后仍小于节距。
+图中 [BGA 示例](../../examples/bga.json) 的 `diameter_um` 填 500，`height_um` 填 400，`pitch_um` 填 800。上下接触圆的直径均为 $\sqrt{D^2-H^2}=300$ µm，无需输入。
+
+尺寸须满足 $0<H<D<p$，以保证接触圆有正面积、相邻焊点之间有间隙。$p$ 为实际节距，即使给出填位率也按实际节距检查。总数模式下改用等效节距。
 
 ## 3　材料预设与自定义
 

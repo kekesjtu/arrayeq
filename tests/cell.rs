@@ -122,8 +122,7 @@ fn nearly_spherical_joint_resolves_a_small_contact() {
 #[test]
 fn cell_uses_the_equivalent_pitch_and_handles_an_empty_layer() {
     let mut a = input(
-        json!({"type":"bump","diameter_um":30,"diameter_kind":"contact",
-         "height_um":40,"pitch_um":80,"occupancy":0.25}),
+        json!({"type":"bump","diameter_um":50,"height_um":40,"pitch_um":80,"occupancy":0.25}),
     );
     let b = input(json!({"type":"c4","diameter_um":50,"height_um":40,"count":100,"area_mm2":2.56}));
     let first = cell(a.clone(), 2);

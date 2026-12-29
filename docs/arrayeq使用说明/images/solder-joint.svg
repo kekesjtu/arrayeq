@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="444" viewBox="0 0 720 444"
+     role="img" aria-labelledby="title desc">
+  <title id="title">BGA 方阵单胞的焊后尺寸</title>
+  <desc id="desc">截球中部最大横径 500 µm，焊后层高 400 µm，阵列节距 800 µm。由最大横径和层高推得上下接触圆直径均为 300 µm。</desc>
+  <style>
+    text { font: 18px "Segoe UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor: middle }
+    .field { font: 16px Consolas, "Liberation Mono", monospace }
+    .value { font-size: 22px; font-weight: 600 }
+    .main { font-size: 29px; font-weight: 600 }
+    .paper { fill: #ffffff }
+    .metal { fill: #ebf1f7; stroke: #4d6278 }
+    .guide { stroke: #a0afbf }
+    .edge { stroke: #60768b }
+    .length { color: #245987 }
+    .diameter { color: #b3470c }
+    .contact { color: #08705d }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #1c232d }
+      .metal { fill: #293a4d; stroke: #b4c4d4 }
+      .guide { stroke: #65778a }
+      .edge { stroke: #a1b2c6 }
+      .length { color: #a0cefa }
+      .diameter { color: #ffb171 }
+      .contact { color: #6ddebc }
+    }
+  </style>
+  <defs>
+    <pattern id="section" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path class="guide" d="M0 8 8 0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect class="paper" width="720" height="444" rx="10"/>
+
+  <!-- Scale 0.64 px/µm. The cell spans 800 µm and the sphere has radius 250 µm. -->
+  <path class="guide" d="M42 89V345 M554 89V345" stroke-dasharray="6 5"/>
+  <path class="edge" fill="url(#section)" d="M42 73H554V89H42Z M42 345H554V361H42Z"/>
+  <path class="metal" stroke-width="2" d="M202 89H394 A160 160 0 0 1 394 345H202 A160 160 0 0 1 202 89Z"/>
+  <path class="guide" d="M298 98V143 M298 286V336" stroke-dasharray="12 4 2 4"/>
+
+  <g class="contact" fill="currentColor">
+    <path d="M202 89H394 M202 345H394" stroke="currentColor" stroke-width="5"/>
+    <path d="M202 85V46 M394 85V46" stroke="currentColor"/>
+    <path d="M202 53H394" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M202 53l11 -4v8Z M394 53l-11 -4v8Z"/>
+    <text x="298" y="33">接触圆直径（推算）<tspan class="value">300 µm</tspan></text>
+  </g>
+
+  <g class="diameter" fill="currentColor">
+    <text x="298" y="174" class="value">焊后最大横径</text>
+    <text x="298" y="199" class="field">diameter_um</text>
+    <path d="M138 217H458" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M138 217l15 -5.5v11Z M458 217l-15 -5.5v11Z"/>
+    <text x="298" y="260" class="main">500 µm</text>
+  </g>
+
+  <g class="length" fill="currentColor">
+    <path d="M558 89H587 M558 345H587 M42 365V395 M554 365V395" stroke="currentColor"/>
+    <path d="M580 89V345 M42 388H554" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M580 89l-4 11h8Z M580 345l-4 -11h8Z M42 388l11 -4v8Z M554 388l-11 -4v8Z"/>
+    <text x="648" y="191">焊后层高</text>
+    <text x="648" y="217" class="field">height_um</text>
+    <text x="648" y="249" class="value">400 µm</text>
+    <text x="298" y="424">节距<tspan class="field" dx="10">pitch_um</tspan><tspan class="value" dx="16">800 µm</tspan></text>
+  </g>
+</svg>

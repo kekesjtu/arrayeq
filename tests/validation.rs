@@ -29,10 +29,6 @@ fn array_parameters_are_mutually_exclusive() {
             json!({"pitch_um":40,"liner_thickness_um":-1}),
             "liner_thickness_um",
         ),
-        (
-            json!({"pitch_um":40,"diameter_kind":"contact"}),
-            "diameter_kind",
-        ),
     ] {
         let mut cfg = base.clone();
         cfg.as_object_mut()
@@ -48,13 +44,10 @@ fn reject_unphysical_joints_and_incompatible_methods() {
     for (attrs, field) in [
         (json!({"height_um":0}), "height_um"),
         (json!({"height_um":50}), "height_um"),
+        (json!({"height_um":55}), "height_um"),
         (json!({"diameter_um":-1}), "diameter_um"),
-        (
-            json!({"diameter_kind":"preform","height_um":55}),
-            "height_um",
-        ),
-        (json!({"diameter_kind":"contact","pitch_um":60}), "pitch_um"),
-        (json!({"diameter_kind":"preform","height_um":5}), "pitch_um"),
+        (json!({"pitch_um":50}), "pitch_um"),
+        (json!({"pitch_um":49,"occupancy":0.25}), "pitch_um"),
         (json!({"liner_thickness_um":0}), "liner_thickness_um"),
         (json!({"method":"multipole"}), "multipole"),
         (json!({"method":"rayleigh","occupancy":0.85}), "rayleigh"),
@@ -140,7 +133,6 @@ fn malformed_or_ambiguous_json_is_rejected() {
         "[]",
         r#"{"type":{"tsv":null},"diameter_um":8,"pitch_um":30}"#,
         r#"{"type":"tsv","diameter_um":8,"pitch_um":30,"method":{"auto":null}}"#,
-        r#"{"type":"c4","diameter_um":8,"pitch_um":30,"height_um":6,"diameter_kind":{"max":null}}"#,
         r#"{"type":"tsv","type":"c4","diameter_um":8,"pitch_um":30}"#,
         r#"{"type":"tsv","diameter_um":8,"pitch_um":30,"unexpected":0}"#,
         r#"{"type":"tsv","diameter_um":8,"pitch_um":30} {}"#,

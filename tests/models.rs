@@ -110,17 +110,12 @@ fn fan_bga_and_user_defined_materials() {
 }
 
 #[test]
-fn different_diameter_definitions_give_the_same_joint() {
-    let mut input = json!({"type":"bga","diameter_um":500,"height_um":400,"pitch_um":800});
-    let out = solve(input.clone());
-    input["diameter_kind"] = json!("contact");
-    input["diameter_um"] = json!(300);
-    same(out, solve(input.clone()));
-    let ball: f64 = (1.5_f64 * 400.0 * (500.0 * 500.0 - 400.0 * 400.0 / 3.0)).cbrt();
-    input["diameter_kind"] = json!("preform");
-    input["diameter_um"] = json!(ball);
-    same(out, solve(input));
-    let fv = PI * ball.powi(3) / (6. * 800. * 800. * 400.);
+fn bga_heat_storage_uses_the_truncated_sphere_volume() {
+    let out = solve(json!({"type":"bga","diameter_um":500,"height_um":400,"pitch_um":800}));
+    // 从半径 250 µm 的球体中扣除两端各高 50 µm 的球冠。
+    let sphere = 4. * PI * 250_f64.powi(3) / 3.;
+    let cap = PI * 50_f64.powi(2) * (250. - 50. / 3.);
+    let fv = (sphere - 2. * cap) / (800. * 800. * 400.);
     near(out.density, fv * 7490. + (1. - fv) * 1.1614);
     near(
         out.density * out.specific_heat,

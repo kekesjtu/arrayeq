@@ -21,14 +21,6 @@ pub enum LayerType {
     Bga,
 }
 
-#[derive(Debug, Clone, Copy, Deserialize, PartialEq, Eq)]
-#[serde(variant_identifier, rename_all = "lowercase")]
-pub enum DiameterKind {
-    Max,
-    Contact,
-    Preform,
-}
-
 #[derive(Debug, Clone, Copy, Default, Deserialize, PartialEq, Eq)]
 #[serde(variant_identifier, rename_all = "snake_case")]
 pub enum Method {
@@ -50,6 +42,7 @@ pub enum Method {
 pub struct Config {
     #[serde(rename = "type")]
     pub kind: LayerType,
+    /// TSV 的芯径，或 C4、BGA 的焊后最大横径，单位 µm。
     pub diameter_um: f64,
     pub pitch_um: Option<f64>,
     pub count: Option<u64>,
@@ -57,7 +50,6 @@ pub struct Config {
     pub occupancy: Option<f64>,
     pub height_um: Option<f64>,
     pub liner_thickness_um: Option<f64>,
-    pub diameter_kind: Option<DiameterKind>,
     pub metal: Option<String>,
     pub base: Option<String>,
     pub liner: Option<String>,

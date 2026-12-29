@@ -17,7 +17,7 @@ mod math;
 mod solder;
 mod tsv;
 
-pub use config::{Config, DiameterKind, LayerType, Method, parse};
+pub use config::{Config, LayerType, Method, parse};
 pub use equivalence::{Properties, equivalent};
 pub use fem::FemOptions;
 pub use material::Material;

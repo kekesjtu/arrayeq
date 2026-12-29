@@ -39,8 +39,8 @@
 | [C4](examples/c4.json) | 焊后最大横径、节距、焊后层高 | SAC305、环氧底填 | 面内分片 Rayleigh，厚向两界调和估计 |
 | [BGA](examples/bga.json) | 焊后最大横径、节距、焊后层高 | SAC305、静止空气 | 同 C4 |
 
-- 没有节距时，可给[实际总数与整层面积](examples/c4_count.json)，面内自动改用 MG。
-- 如果给的是[回流前球径](examples/bga_preform.json)，须声明 `"diameter_kind": "preform"`。请勿把标称球径直接当作实际接触圆直径。
+- 没有节距时，可给[实际总数与整层面积](examples/c4_count.json)。这种输入和填位率不足 1 的阵列都默认使用面内 MG。
+- C4 和 BGA 的 `diameter_um` 填[焊后最大横径](docs/arrayeq使用说明/cli-interface.md#焊点尺寸)，即焊点中部最宽处的直径。
 - 无衬层时显式给 `"liner_thickness_um": 0`。遗漏时按无衬层计算，并在标准错误中提示。衬层会显著影响面内导热。
 - 预设用于估算，已有材料数据时可[定义本层材料](examples/c4_materials.json)。模型仅覆盖指定层本体，不含邻层、焊盘和界面热阻。
 

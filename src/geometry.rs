@@ -4,7 +4,7 @@ use std::f64::consts::FRAC_PI_4;
 
 use anyhow::{Context, Result, bail, ensure};
 
-use crate::config::{Config, DiameterKind, LayerType, Method};
+use crate::config::{Config, LayerType, Method};
 
 #[derive(Clone, Copy)]
 pub(crate) struct Geometry {
@@ -12,7 +12,7 @@ pub(crate) struct Geometry {
     pub outer_ratio: f64,
     /// 铜芯直径除以外径。无衬层以及截球均取 1。
     pub core_ratio: f64,
-    /// 截球高度除以焊后最大径。直壁孔取 0，表示截面不随高度变化。
+    /// 截球高度除以焊后最大横径。直壁孔取 0，表示截面不随高度变化。
     pub aspect: f64,
     pub full_square: bool,
 }
@@ -31,10 +31,6 @@ impl Geometry {
         }
         let (outer, core_ratio, aspect) = match input.kind {
             LayerType::Tsv => {
-                ensure!(
-                    input.diameter_kind.is_none(),
-                    "TSV 的 diameter_um 固定为芯径，不接受 diameter_kind"
-                );
                 let t = input.liner_thickness_um.unwrap_or(0.0);
                 ensure!(
                     t.is_finite() && t >= 0.0,
@@ -55,26 +51,16 @@ impl Geometry {
                 let h = input
                     .height_um
                     .context("C4 / BGA 必须提供焊后层高 height_um")?;
-                let outer = match input.diameter_kind.unwrap_or(DiameterKind::Max) {
-                    DiameterKind::Max => diameter,
-                    DiameterKind::Contact => diameter.hypot(h),
-                    DiameterKind::Preform => {
-                        ensure!(diameter > h, "回流前球径 diameter_um 必须大于 height_um");
-                        // 保持原球体积，计算焊后截球的最大横径。
-                        let x = h / diameter;
-                        diameter * ((2.0 / x + x * x) / 3.0).sqrt()
-                    }
-                };
                 ensure!(
-                    outer.is_finite() && outer > h,
-                    "截球的焊后最大横径必须大于 height_um，请核对 diameter_um 和 diameter_kind"
+                    diameter > h,
+                    "焊后最大横径 diameter_um 必须大于焊后层高 height_um"
                 );
-                let t = h / outer;
+                let aspect = h / diameter;
                 ensure!(
-                    t > 0.0 && t < 1.0,
+                    aspect > 0.0 && aspect < 1.0,
                     "无法分辨截球高度或接触圆，请检查尺寸精度"
                 );
-                (outer, 1.0, t)
+                (diameter, 1.0, aspect)
             }
         };
 
@@ -83,7 +69,7 @@ impl Geometry {
                 positive("pitch_um", pitch)?;
                 ensure!(
                     outer < pitch,
-                    "含衬层或换算后的最大外径 {outer} µm 必须小于 pitch_um"
+                    "最大外径 {outer} µm（TSV 含衬层）必须小于 pitch_um"
                 );
                 let q = input.occupancy.unwrap_or(1.0);
                 ensure!((0.0..=1.0).contains(&q), "occupancy 必须在 [0,1] 内");
