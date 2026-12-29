@@ -1,0 +1,1698 @@
+[
+  {
+    "case": "cu-si-cell-01",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 40, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 114.36634480707013, "kz": 175.2024453157199},
+    "candidate": {"kx": 114.3712564238239, "kz": 175.2024453157199},
+    "fem8": {"kx": 114.36652409536889, "kz": 175.2024216692604},
+    "fem10": {"kx": 114.36641877865806, "kz": 175.20243561925187}
+  },
+  {
+    "case": "cu-si-cell-02",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 40, "liner_thickness_um": 0, "metal": "core", "base": "matrix",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700}
+      }
+    },
+    "baseline": {"kx": 167.74658441641452, "kz": 180.159289474462},
+    "candidate": {"kx": 167.7463012575286, "kz": 180.159289474462},
+    "fem8": {"kx": 167.74662647094578, "kz": 180.15926117719562},
+    "fem10": {"kx": 167.7466018455385, "kz": 180.15927787089106}
+  },
+  {
+    "case": "cu-si-cell-03",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 40, "liner_thickness_um": 0.2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 132.08791568826553, "kz": 179.2145732936194},
+    "candidate": {"kx": 132.08849685388827, "kz": 179.2145732936194},
+    "fem8": {"kx": 132.0879959858108, "kz": 179.21454588274264},
+    "fem10": {"kx": 132.08794880669006, "kz": 179.2145620535174}
+  },
+  {
+    "case": "cu-si-cell-04",
+    "input": {
+      "type": "tsv", "diameter_um": 8, "height_um": 40, "pitch_um": 45, "liner_thickness_um": 0.2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 144.5156234908586, "kz": 155.57956163700226},
+    "candidate": {"kx": 144.5156240403188, "kz": 155.57956163700226},
+    "fem8": {"kx": 144.51579258654127, "kz": 155.57955640193185},
+    "fem10": {"kx": 144.51569385021727, "kz": 155.57955949027675}
+  },
+  {
+    "case": "cu-si-cell-05",
+    "input": {
+      "type": "tsv", "diameter_um": 12, "height_um": 40, "pitch_um": 40, "liner_thickness_um": 0.6, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 130.4228282366681, "kz": 164.76026257408543},
+    "candidate": {"kx": 130.42305594727438, "kz": 164.76026257408543},
+    "fem8": {"kx": 130.4230218999301, "kz": 164.76024872512124},
+    "fem10": {"kx": 130.42290828568818, "kz": 164.76025689517041}
+  },
+  {
+    "case": "cu-si-cell-06",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 22, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 56.31442786785585, "kz": 233.3138688122971},
+    "candidate": {"kx": 57.53870143744409, "kz": 233.3138688122971},
+    "fem8": {"kx": 56.3146078703643, "kz": 233.31379064221545},
+    "fem10": {"kx": 56.314441341223045, "kz": 233.31383675785344}
+  },
+  {
+    "case": "cu-si-cell-07",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 19, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 32.89644780832222, "kz": 261.70058865693017},
+    "candidate": {"kx": 37.81588369802254, "kz": 261.70058865693017},
+    "fem8": {"kx": 32.86476409254147, "kz": 261.7004838526736},
+    "fem10": {"kx": 32.86428173991972, "kz": 261.7005456809272}
+  },
+  {
+    "case": "cu-si-cell-08",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 18.5, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 27.371903339875676, "kz": 267.820051147266},
+    "candidate": {"kx": 34.04543546266967, "kz": 267.820051147266},
+    "fem8": {"kx": 27.228177086943376, "kz": 267.8199406013785},
+    "fem10": {"kx": 27.227299127176543, "kz": 267.82000581674396}
+  },
+  {
+    "case": "cu-si-cell-09",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 18.25, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 24.140424823177824, "kz": 271.07010697737445},
+    "candidate": {"kx": 32.10384635026256, "kz": 271.07010697737445},
+    "fem8": {"kx": 23.75508382033781, "kz": 271.0699933821088},
+    "fem10": {"kx": 23.753711226625008, "kz": 271.07006039637065}
+  },
+  {
+    "case": "cu-si-cell-10",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 18.1, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 21.954066891878977, "kz": 273.0851088341375},
+    "candidate": {"kx": 30.920519463606233, "kz": 273.0851088341375},
+    "fem8": {"kx": 21.107345876878238, "kz": 273.0849933483322},
+    "fem10": {"kx": 21.10595699905607, "kz": 273.08506147798437}
+  },
+  {
+    "case": "cu-si-ref-001",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 160, "liner_thickness_um": 0, "metal": "core", "base": "matrix",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700}
+      }
+    },
+    "baseline": {"kx": 151.05086576495714, "kz": 151.8849555921539},
+    "candidate": {"kx": 151.05086576471473, "kz": 151.8849555921539},
+    "fem8": {"kx": 151.05094500968065, "kz": 151.88495382358576},
+    "fem10": {"kx": 151.05089921817893, "kz": 151.8849548669393}
+  },
+  {
+    "case": "cu-si-ref-002",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 160.39999999999998, "liner_thickness_um": 0.02, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 150.52816899748566, "kz": 151.86975625406703},
+    "candidate": {"kx": 150.5281689974943, "kz": 151.86975625406703},
+    "fem8": {"kx": 150.52818910843152, "kz": 151.8697544997498},
+    "fem10": {"kx": 150.528177486972, "kz": 151.86975553470862}
+  },
+  {
+    "case": "cu-si-ref-003",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 161, "liner_thickness_um": 0.05, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 149.99103601817515, "kz": 151.8471693081139},
+    "candidate": {"kx": 149.99103601817518, "kz": 151.8471693081139},
+    "fem8": {"kx": 149.99103659587072, "kz": 151.84716757498583},
+    "fem10": {"kx": 149.99103625557174, "kz": 151.84716859742952}
+  },
+  {
+    "case": "cu-si-ref-004",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 161.99999999999997, "liner_thickness_um": 0.1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 149.43887337214323, "kz": 151.8100806081221},
+    "candidate": {"kx": 149.43887337223785, "kz": 151.8100806081221},
+    "fem8": {"kx": 149.438897420758, "kz": 151.81007890981186},
+    "fem10": {"kx": 149.4388835079763, "kz": 151.8100799116949}
+  },
+  {
+    "case": "cu-si-ref-005",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 163.99999999999997, "liner_thickness_um": 0.2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 148.87108085550116, "kz": 151.73792821496846},
+    "candidate": {"kx": 148.87108085598717, "kz": 151.73792821496846},
+    "fem8": {"kx": 148.8711750772612, "kz": 151.737926584341},
+    "fem10": {"kx": 148.87112060273213, "kz": 151.7379275463316}
+  },
+  {
+    "case": "cu-si-ref-006",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 170, "liner_thickness_um": 0.5, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 148.28718293962774, "kz": 151.53654046572356},
+    "candidate": {"kx": 148.287182940927, "kz": 151.53654046572356},
+    "fem8": {"kx": 148.28739800405845, "kz": 151.53653902404392},
+    "fem10": {"kx": 148.28727368740786, "kz": 151.53653987455502}
+  },
+  {
+    "case": "cu-si-ref-007",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 180, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 148.01663905156232, "kz": 151.24456520077632},
+    "candidate": {"kx": 148.01663905339498, "kz": 151.24456520077632},
+    "fem8": {"kx": 148.01692683940854, "kz": 151.24456403304043},
+    "fem10": {"kx": 148.016760493631, "kz": 151.2445647219413}
+  },
+  {
+    "case": "cu-si-ref-008",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 200, "liner_thickness_um": 2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 147.86126336050665, "kz": 150.78649772082622},
+    "candidate": {"kx": 147.86126336269015, "kz": 150.78649772082622},
+    "fem8": {"kx": 147.86159770464303, "kz": 150.78649698288575},
+    "fem10": {"kx": 147.8614044530527, "kz": 150.78649741825438}
+  },
+  {
+    "case": "cu-si-ref-009",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 80, "liner_thickness_um": 0, "metal": "core", "base": "matrix",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700}
+      }
+    },
+    "baseline": {"kx": 154.2481051928361, "kz": 157.5398223686155},
+    "candidate": {"kx": 154.24810493931543, "kz": 157.5398223686155},
+    "fem8": {"kx": 154.24817380454647, "kz": 157.53981529430592},
+    "fem10": {"kx": 154.24813374941502, "kz": 157.53981946771003}
+  },
+  {
+    "case": "cu-si-ref-010",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 80.19999999999999, "liner_thickness_um": 0.02, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 152.12389372931202, "kz": 157.47902501626808},
+    "candidate": {"kx": 152.12389373824226, "kz": 157.47902501626808},
+    "fem8": {"kx": 152.12391125579862, "kz": 157.4790179990112},
+    "fem10": {"kx": 152.123901024275, "kz": 157.47902213873408}
+  },
+  {
+    "case": "cu-si-ref-011",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 80.5, "liner_thickness_um": 0.05, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 149.96414728651575, "kz": 157.38867723245554},
+    "candidate": {"kx": 149.96414728653141, "kz": 157.38867723245554},
+    "fem8": {"kx": 149.96414956737317, "kz": 157.3886702999465},
+    "fem10": {"kx": 149.96414822486187, "kz": 157.3886743897456}
+  },
+  {
+    "case": "cu-si-ref-012",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 80.99999999999999, "liner_thickness_um": 0.1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 147.76801763993882, "kz": 157.24032243248828},
+    "candidate": {"kx": 147.76801773576295, "kz": 157.24032243248828},
+    "fem8": {"kx": 147.76804234159968, "kz": 157.2403156391863},
+    "fem10": {"kx": 147.76802788928333, "kz": 157.24031964679304}
+  },
+  {
+    "case": "cu-si-ref-013",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 81.99999999999999, "liner_thickness_um": 0.2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 145.53473219492162, "kz": 156.95171285987374},
+    "candidate": {"kx": 145.53473268153817, "kz": 156.95171285987374},
+    "fem8": {"kx": 145.53481892038104, "kz": 156.95170633735478},
+    "fem10": {"kx": 145.53476822886262, "kz": 156.95171018526986}
+  },
+  {
+    "case": "cu-si-ref-014",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 85, "liner_thickness_um": 0.5, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 143.26410403091208, "kz": 156.1461618628941},
+    "candidate": {"kx": 143.264105316921, "kz": 156.1461618628941},
+    "fem8": {"kx": 143.2642943714813, "kz": 156.14615609617462},
+    "fem10": {"kx": 143.2641831504829, "kz": 156.1461594982039}
+  },
+  {
+    "case": "cu-si-ref-015",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 90, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 142.22084313272407, "kz": 154.97826080310514},
+    "candidate": {"kx": 142.22084493707385, "kz": 154.97826080310514},
+    "fem8": {"kx": 142.22109479107408, "kz": 154.97825613221136},
+    "fem10": {"kx": 142.22094775194182, "kz": 154.9782588877321}
+  },
+  {
+    "case": "cu-si-ref-016",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 100, "liner_thickness_um": 2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 141.624187825368, "kz": 153.14599088330482},
+    "candidate": {"kx": 141.62418996857406, "kz": 153.14599088330482},
+    "fem8": {"kx": 141.62447843598974, "kz": 153.14598793153615},
+    "fem10": {"kx": 141.6243086437785, "kz": 153.14598967291627}
+  },
+  {
+    "case": "cu-si-ref-017",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 53.333333333333336, "liner_thickness_um": 0, "metal": "core", "base": "matrix",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700}
+      }
+    },
+    "baseline": {"kx": 159.73048483236693, "kz": 166.96460032938487},
+    "candidate": {"kx": 159.7304696814413, "kz": 166.96460032938487},
+    "fem8": {"kx": 159.73054064917864, "kz": 166.9645844121791},
+    "fem10": {"kx": 159.73050797163754, "kz": 166.96459380236533}
+  },
+  {
+    "case": "cu-si-ref-018",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 53.46666666666667, "liner_thickness_um": 0.02, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 154.821427893616, "kz": 166.8278062866032},
+    "candidate": {"kx": 154.8214284178201, "kz": 166.8278062866032},
+    "fem8": {"kx": 154.82144245139776, "kz": 166.8277904977533},
+    "fem10": {"kx": 154.82143393162525, "kz": 166.8277998122454}
+  },
+  {
+    "case": "cu-si-ref-019",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 53.66666666666667, "liner_thickness_um": 0.05, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 149.9193434427783, "kz": 166.62452377302498},
+    "candidate": {"kx": 149.91934344368067, "kz": 166.62452377302498},
+    "fem8": {"kx": 149.91934855751032, "kz": 166.624508174898},
+    "fem10": {"kx": 149.9193455485306, "kz": 166.62451737684896}
+  },
+  {
+    "case": "cu-si-ref-020",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 54, "liner_thickness_um": 0.1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 145.02430799858053, "kz": 166.29072547309866},
+    "candidate": {"kx": 145.02431342293502, "kz": 166.29072547309866},
+    "fem8": {"kx": 145.02433536920492, "kz": 166.2907101881572},
+    "fem10": {"kx": 145.02431929821478, "kz": 166.2907192053667}
+  },
+  {
+    "case": "cu-si-ref-021",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 54.666666666666664, "liner_thickness_um": 0.2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 140.13663171862058, "kz": 165.6413539347159},
+    "candidate": {"kx": 140.13665876376507, "kz": 165.6413539347159},
+    "fem8": {"kx": 140.1367129465073, "kz": 165.6413392590632},
+    "fem10": {"kx": 140.1366652983178, "kz": 165.64134791679737}
+  },
+  {
+    "case": "cu-si-ref-022",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 56.66666666666667, "liner_thickness_um": 0.5, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 135.25791942184782, "kz": 163.82886419151177},
+    "candidate": {"kx": 135.25798958625495, "kz": 163.82886419151177},
+    "fem8": {"kx": 135.2580859561113, "kz": 163.82885121643037},
+    "fem10": {"kx": 135.25798830496714, "kz": 163.8288588709363}
+  },
+  {
+    "case": "cu-si-ref-023",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 60, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 133.04632235679225, "kz": 161.2010868069866},
+    "candidate": {"kx": 133.04641997462096, "kz": 161.2010868069866},
+    "fem8": {"kx": 133.04653794909268, "kz": 161.20107629744223},
+    "fem10": {"kx": 133.04641154497548, "kz": 161.20108249746332}
+  },
+  {
+    "case": "cu-si-ref-024",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 66.66666666666667, "liner_thickness_um": 2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 131.7898285767253, "kz": 157.07847948743583},
+    "candidate": {"kx": 131.7899439708008, "kz": 157.07847948743583},
+    "fem8": {"kx": 131.79007493436671, "kz": 157.07847284597202},
+    "fem10": {"kx": 131.7899304992049, "kz": 157.07847676402207}
+  },
+  {
+    "case": "cu-si-ref-025",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 40, "liner_thickness_um": 0, "metal": "core", "base": "matrix",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700}
+      }
+    },
+    "baseline": {"kx": 167.74658441641452, "kz": 180.159289474462},
+    "candidate": {"kx": 167.7463012575286, "kz": 180.159289474462},
+    "fem8": {"kx": 167.74662647094578, "kz": 180.15926117719562},
+    "fem10": {"kx": 167.7466018455385, "kz": 180.15927787089106}
+  },
+  {
+    "case": "cu-si-ref-026",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 40.099999999999994, "liner_thickness_um": 0.02, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 158.67991784087343, "kz": 179.91610006507238},
+    "candidate": {"kx": 158.6799273872304, "kz": 179.91610006507238},
+    "fem8": {"kx": 158.67992941790317, "kz": 179.9160719959808},
+    "fem10": {"kx": 158.67992264523897, "kz": 179.91608855506058}
+  },
+  {
+    "case": "cu-si-ref-027",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 40.25, "liner_thickness_um": 0.05, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 149.85664052836282, "kz": 179.55470892982223},
+    "candidate": {"kx": 149.85664054438044, "kz": 179.55470892982223},
+    "fem8": {"kx": 149.85664961040627, "kz": 179.554681199833},
+    "fem10": {"kx": 149.85664426855163, "kz": 179.55469755885656}
+  },
+  {
+    "case": "cu-si-ref-028",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 40.49999999999999, "liner_thickness_um": 0.1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 141.2668962850639, "kz": 178.9612897299532},
+    "candidate": {"kx": 141.26699017351305, "kz": 178.9612897299532},
+    "fem8": {"kx": 141.26692884792496, "kz": 178.96126255671655},
+    "fem10": {"kx": 141.2669097020555, "kz": 178.96127858731438}
+  },
+  {
+    "case": "cu-si-ref-029",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 40.99999999999999, "liner_thickness_um": 0.2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 132.90192831814548, "kz": 177.80685143949498},
+    "candidate": {"kx": 132.90238494350675, "kz": 177.80685143949498},
+    "fem8": {"kx": 132.90200845864132, "kz": 177.8068253494494},
+    "fem10": {"kx": 132.90196137652686, "kz": 177.80684074101043}
+  },
+  {
+    "case": "cu-si-ref-030",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 42.5, "liner_thickness_um": 0.5, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 124.75562213561368, "kz": 174.5846474515765},
+    "candidate": {"kx": 124.75677810888548, "kz": 174.5846474515765},
+    "fem8": {"kx": 124.75577212344142, "kz": 174.58462438480308},
+    "fem10": {"kx": 124.7556840446621, "kz": 174.58463799278528}
+  },
+  {
+    "case": "cu-si-ref-031",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 45, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 121.1276873127301, "kz": 169.91304321242063},
+    "candidate": {"kx": 121.129277981872, "kz": 169.91304321242063},
+    "fem8": {"kx": 121.12787588781356, "kz": 169.9130245288078},
+    "fem10": {"kx": 121.12776516365761, "kz": 169.91303555098955}
+  },
+  {
+    "case": "cu-si-ref-032",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 50, "liner_thickness_um": 2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 119.08418466205025, "kz": 162.5839635332193},
+    "candidate": {"kx": 119.08605332131894, "kz": 162.5839635332193},
+    "fem8": {"kx": 119.08439701258276, "kz": 162.58395172619404},
+    "fem10": {"kx": 119.08427233618174, "kz": 162.5839586916135}
+  },
+  {
+    "case": "cu-si-ref-033",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 35.55555555555556, "liner_thickness_um": 0, "metal": "core", "base": "matrix",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700}
+      }
+    },
+    "baseline": {"kx": 172.81965911334012, "kz": 188.17035074111598},
+    "candidate": {"kx": 172.8187099730877, "kz": 188.17035074111598},
+    "fem8": {"kx": 172.81969366858374, "kz": 188.17031492739216},
+    "fem10": {"kx": 172.81967345033706, "kz": 188.17033605534158}
+  },
+  {
+    "case": "cu-si-ref-034",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 35.64444444444444, "liner_thickness_um": 0.02, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 161.07058318905973, "kz": 187.86256414485723},
+    "candidate": {"kx": 161.07061467423298, "kz": 187.86256414485723},
+    "fem8": {"kx": 161.07059322546462, "kz": 187.862528619901},
+    "fem10": {"kx": 161.07058736081902, "kz": 187.8625495775025}
+  },
+  {
+    "case": "cu-si-ref-035",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 35.77777777777778, "liner_thickness_um": 0.05, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 149.8185836646649, "kz": 187.40517848930625},
+    "candidate": {"kx": 149.81858371666763, "kz": 187.40517848930625},
+    "fem8": {"kx": 149.81859515601553, "kz": 187.40514339351387},
+    "fem10": {"kx": 149.81858839734022, "kz": 187.40516409795129}
+  },
+  {
+    "case": "cu-si-ref-036",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 36, "liner_thickness_um": 0.1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 139.0317919304688, "kz": 186.654132314472},
+    "candidate": {"kx": 139.0320921673594, "kz": 186.654132314472},
+    "fem8": {"kx": 139.03182807007593, "kz": 186.65409792337255},
+    "fem10": {"kx": 139.03180681350352, "kz": 186.65411821205143}
+  },
+  {
+    "case": "cu-si-ref-037",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 36.44444444444444, "liner_thickness_um": 0.2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 128.68209159943262, "kz": 185.1930463531108},
+    "candidate": {"kx": 128.6835306003086, "kz": 185.1930463531108},
+    "fem8": {"kx": 128.6821730352897, "kz": 185.19301333287214},
+    "fem10": {"kx": 128.68212517039925, "kz": 185.19303281281512}
+  },
+  {
+    "case": "cu-si-ref-038",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 37.77777777777778, "liner_thickness_um": 0.5, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 118.74641685166823, "kz": 181.11494443090152},
+    "candidate": {"kx": 118.7500086440678, "kz": 181.11494443090152},
+    "fem8": {"kx": 118.7465618499202, "kz": 181.11491523699553},
+    "fem10": {"kx": 118.74647666352006, "kz": 181.11493245963243}
+  },
+  {
+    "case": "cu-si-ref-039",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 40, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 114.36634480707013, "kz": 175.2024453157199},
+    "candidate": {"kx": 114.3712564238239, "kz": 175.2024453157199},
+    "fem8": {"kx": 114.36652409536889, "kz": 175.2024216692604},
+    "fem10": {"kx": 114.36641877865806, "kz": 175.20243561925187}
+  },
+  {
+    "case": "cu-si-ref-040",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 44.44444444444444, "liner_thickness_um": 2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 111.91118562905903, "kz": 165.92657884673065},
+    "candidate": {"kx": 111.91693535492837, "kz": 165.92657884673065},
+    "fem8": {"kx": 111.91138582803295, "kz": 165.92656390345408},
+    "fem10": {"kx": 111.91126823620202, "kz": 165.92657271911668}
+  },
+  {
+    "case": "cu-si-ref-041",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 32, "liner_thickness_um": 0, "metal": "core", "base": "matrix",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700}
+      }
+    },
+    "baseline": {"kx": 178.68582515844196, "kz": 197.1238898038469},
+    "candidate": {"kx": 178.68300298735886, "kz": 197.1238898038469},
+    "fem8": {"kx": 178.68585150762078, "kz": 197.123845589367},
+    "fem10": {"kx": 178.68583611805226, "kz": 197.12387167325312}
+  },
+  {
+    "case": "cu-si-ref-042",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 32.08, "liner_thickness_um": 0.02, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 163.78667235207797, "kz": 196.74390635167558},
+    "candidate": {"kx": 163.7867642537235, "kz": 196.74390635167558},
+    "fem8": {"kx": 163.78668075260066, "kz": 196.7438624937222},
+    "fem10": {"kx": 163.7866758538029, "kz": 196.74388836727826}
+  },
+  {
+    "case": "cu-si-ref-043",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 32.2, "liner_thickness_um": 0.05, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 149.77606089604743, "kz": 196.17923270284717},
+    "candidate": {"kx": 149.77606104515695, "kz": 196.17923270284717},
+    "fem8": {"kx": 149.77607508097216, "kz": 196.17918937469676},
+    "fem10": {"kx": 149.77606673824653, "kz": 196.1792149357321}
+  },
+  {
+    "case": "cu-si-ref-044",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 32.4, "liner_thickness_um": 0.1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 136.57365989669813, "kz": 195.25201520305188},
+    "candidate": {"kx": 136.5745064592703, "kz": 195.25201520305188},
+    "fem8": {"kx": 136.57370030192675, "kz": 195.25197274487275},
+    "fem10": {"kx": 136.5736765299298, "kz": 195.25199779264744}
+  },
+  {
+    "case": "cu-si-ref-045",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 32.8, "liner_thickness_um": 0.2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 124.11081146210041, "kz": 193.4482053742109},
+    "candidate": {"kx": 124.1148047929402, "kz": 193.4482053742109},
+    "fem8": {"kx": 124.11089553911201, "kz": 193.4481646084844},
+    "fem10": {"kx": 124.1108461030771, "kz": 193.44818865783452}
+  },
+  {
+    "case": "cu-si-ref-046",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 34, "liner_thickness_um": 0.5, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 112.33013747055303, "kz": 188.41351164308827},
+    "candidate": {"kx": 112.3399549339433, "kz": 188.41351164308827},
+    "fem8": {"kx": 112.33027995381532, "kz": 188.4134756012099},
+    "fem10": {"kx": 112.3301962125563, "kz": 188.41349686379178}
+  },
+  {
+    "case": "cu-si-ref-047",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 36, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 107.19270903422273, "kz": 181.11413001940724},
+    "candidate": {"kx": 107.2060450541107, "kz": 181.11413001940724},
+    "fem8": {"kx": 107.19288223683748, "kz": 181.11410082627026},
+    "fem10": {"kx": 107.19278045612538, "kz": 181.11411804846122}
+  },
+  {
+    "case": "cu-si-ref-048",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 40, "liner_thickness_um": 2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 104.32782875075137, "kz": 169.66244302065513},
+    "candidate": {"kx": 104.34338251185598, "kz": 169.66244302065513},
+    "fem8": {"kx": 104.32802048197854, "kz": 169.66242457216188},
+    "fem10": {"kx": 104.32790782135737, "kz": 169.6624354556678}
+  },
+  {
+    "case": "cu-si-ref-049",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 26.666666666666668, "liner_thickness_um": 0, "metal": "core", "base": "matrix",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700}
+      }
+    },
+    "baseline": {"kx": 193.1364581708184, "kz": 217.85840131753952},
+    "candidate": {"kx": 193.117404719412, "kz": 217.85840131753952},
+    "fem8": {"kx": 193.13646451403162, "kz": 217.858337648706},
+    "fem10": {"kx": 193.1364609051026, "kz": 217.85837520949292}
+  },
+  {
+    "case": "cu-si-ref-050",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 26.733333333333334, "liner_thickness_um": 0.02, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 170.26207000668558, "kz": 217.31122514641282},
+    "candidate": {"kx": 170.26266348684211, "kz": 217.31122514641282},
+    "fem8": {"kx": 170.26207455468537, "kz": 217.3111619909525},
+    "fem10": {"kx": 170.26207193256695, "kz": 217.31119924888134}
+  },
+  {
+    "case": "cu-si-ref-051",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 26.833333333333336, "liner_thickness_um": 0.05, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 149.67763286122317, "kz": 216.49809509209996},
+    "candidate": {"kx": 149.67763378421105, "kz": 216.49809509209996},
+    "fem8": {"kx": 149.67765328921834, "kz": 216.49803269957613},
+    "fem10": {"kx": 149.6776412748812, "kz": 216.49806950741524}
+  },
+  {
+    "case": "cu-si-ref-052",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 27, "liner_thickness_um": 0.1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 131.03556957230978, "kz": 215.1629018923947},
+    "candidate": {"kx": 131.04061334845483, "kz": 215.1629018923947},
+    "fem8": {"kx": 131.0356208605283, "kz": 215.16284075262897},
+    "fem10": {"kx": 131.03559067276166, "kz": 215.16287682144483}
+  },
+  {
+    "case": "cu-si-ref-053",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 27.333333333333332, "liner_thickness_um": 0.2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 114.0657224681503, "kz": 212.5654157388637},
+    "candidate": {"kx": 114.08869009353661, "kz": 212.5654157388637},
+    "fem8": {"kx": 114.06581672091727, "kz": 212.56535703623553},
+    "fem10": {"kx": 114.06576126244164, "kz": 212.5653916672786}
+  },
+  {
+    "case": "cu-si-ref-054",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 28.333333333333336, "liner_thickness_um": 0.5, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 98.55350140796884, "kz": 205.31545676604708},
+    "candidate": {"kx": 98.60815019507771, "kz": 205.31545676604708},
+    "fem8": {"kx": 98.55364800816653, "kz": 205.31540486573132},
+    "fem10": {"kx": 98.55356177665749, "kz": 205.31543548382697}
+  },
+  {
+    "case": "cu-si-ref-055",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 30, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 91.94284020128899, "kz": 194.80434722794644},
+    "candidate": {"kx": 92.01603739979544, "kz": 194.80434722794644},
+    "fem8": {"kx": 91.94301301048755, "kz": 194.80430518982942},
+    "fem10": {"kx": 91.9429113751005, "kz": 194.80432998980612}
+  },
+  {
+    "case": "cu-si-ref-056",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 33.333333333333336, "liner_thickness_um": 2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 88.29598123844184, "kz": 178.31391794974337},
+    "candidate": {"kx": 88.38068725827826, "kz": 178.31391794974337},
+    "fem8": {"kx": 88.29616951843575, "kz": 178.31389138391236},
+    "fem10": {"kx": 88.29605879100137, "kz": 178.31390705616727}
+  },
+  {
+    "case": "cu-si-ref-057",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 22.857142857142858, "liner_thickness_um": 0, "metal": "core", "base": "matrix",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700}
+      }
+    },
+    "baseline": {"kx": 211.99945377478687, "kz": 242.3628240155399},
+    "candidate": {"kx": 211.90023682399405, "kz": 242.3628240155399},
+    "fem8": {"kx": 211.99943131215932, "kz": 242.36273735515894},
+    "fem10": {"kx": 211.99944470649982, "kz": 242.36278847958144}
+  },
+  {
+    "case": "cu-si-ref-058",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 22.914285714285715, "liner_thickness_um": 0.02, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 178.26630571406992, "kz": 241.6180564492841},
+    "candidate": {"kx": 178.26922979930566, "kz": 241.6180564492841},
+    "fem8": {"kx": 178.266304917015, "kz": 241.6179704876866},
+    "fem10": {"kx": 178.26630544984408, "kz": 241.6180211998678}
+  },
+  {
+    "case": "cu-si-ref-059",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 23.000000000000004, "liner_thickness_um": 0.05, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 149.56138964157327, "kz": 240.51129609758047},
+    "candidate": {"kx": 149.56139395564094, "kz": 240.51129609758047},
+    "fem8": {"kx": 149.5614174639851, "kz": 240.5112111744182},
+    "fem10": {"kx": 149.56140110079852, "kz": 240.51126127398672}
+  },
+  {
+    "case": "cu-si-ref-060",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 23.142857142857142, "liner_thickness_um": 0.1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 124.74739171033526, "kz": 238.69394979798162},
+    "candidate": {"kx": 124.76995523006144, "kz": 238.69394979798162},
+    "fem8": {"kx": 124.74745802654535, "kz": 238.69386657997572},
+    "fem10": {"kx": 124.74741896380482, "kz": 238.69391567358872}
+  },
+  {
+    "case": "cu-si-ref-061",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 23.428571428571427, "liner_thickness_um": 0.2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 103.0472011196807, "kz": 235.15848253345334},
+    "candidate": {"kx": 103.14605281527595, "kz": 235.15848253345334},
+    "fem8": {"kx": 103.04731499594556, "kz": 235.158402632632},
+    "fem10": {"kx": 103.04724785970117, "kz": 235.15844976929338}
+  },
+  {
+    "case": "cu-si-ref-062",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 24.28571428571429, "liner_thickness_um": 0.5, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 83.89780210974126, "kz": 225.29048282045298},
+    "candidate": {"kx": 84.12504388212466, "kz": 225.29048282045298},
+    "fem8": {"kx": 83.89797054732928, "kz": 225.29041217839253},
+    "fem10": {"kx": 83.89787115398896, "kz": 225.2904538529601}
+  },
+  {
+    "case": "cu-si-ref-063",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 25.714285714285715, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 75.92644396047862, "kz": 210.9836948380382},
+    "candidate": {"kx": 76.22644703215079, "kz": 210.9836948380382},
+    "fem8": {"kx": 75.92663887595208, "kz": 210.98363761946348},
+    "fem10": {"kx": 75.926523811423, "kz": 210.98367137498593}
+  },
+  {
+    "case": "cu-si-ref-064",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 28.571428571428573, "liner_thickness_um": 2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 71.5760989947284, "kz": 188.53838832048405},
+    "candidate": {"kx": 71.920531839918, "kz": 188.53838832048405},
+    "fem8": {"kx": 71.57630931002484, "kz": 188.53835216143267},
+    "fem10": {"kx": 71.57618512779787, "kz": 188.53837349309038}
+  },
+  {
+    "case": "cu-si-ref-065",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 21.333333333333332, "liner_thickness_um": 0, "metal": "core", "base": "matrix",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700}
+      }
+    },
+    "baseline": {"kx": 223.50754425309228, "kz": 256.0287520586555},
+    "candidate": {"kx": 223.29661992237772, "kz": 256.0287520586555},
+    "fem8": {"kx": 223.50750204773425, "kz": 256.02865257609284},
+    "fem10": {"kx": 223.50752737738475, "kz": 256.0287112648463}
+  },
+  {
+    "case": "cu-si-ref-066",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 21.386666666666667, "liner_thickness_um": 0.02, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 182.90475474038521, "kz": 255.17378929127003},
+    "candidate": {"kx": 182.9107740864506, "kz": 255.17378929127003},
+    "fem8": {"kx": 182.9047503081558, "kz": 255.17369061090122},
+    "fem10": {"kx": 182.90475296665477, "kz": 255.17374882635934}
+  },
+  {
+    "case": "cu-si-ref-067",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 21.46666666666667, "liner_thickness_um": 0.05, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 149.49659844736308, "kz": 253.90327358140618},
+    "candidate": {"kx": 149.4966070569762, "kz": 253.90327358140618},
+    "fem8": {"kx": 149.49663040532369, "kz": 253.90317609309938},
+    "fem10": {"kx": 149.496611609854, "kz": 253.90323360535595}
+  },
+  {
+    "case": "cu-si-ref-068",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 21.599999999999998, "liner_thickness_um": 0.1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 121.34892783140856, "kz": 251.81703420686668},
+    "candidate": {"kx": 121.39290759305999, "kz": 251.81703420686668},
+    "fem8": {"kx": 121.34900374210201, "kz": 251.816938676014},
+    "fem10": {"kx": 121.34895888141989, "kz": 251.81699503347036}
+  },
+  {
+    "case": "cu-si-ref-069",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 21.866666666666664, "liner_thickness_um": 0.2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 97.23954479749862, "kz": 247.7584620919745},
+    "candidate": {"kx": 97.42841773899134, "kz": 247.7584620919745},
+    "fem8": {"kx": 97.23967308508949, "kz": 247.758370369093},
+    "fem10": {"kx": 97.2395966685036, "kz": 247.75842448009755}
+  },
+  {
+    "case": "cu-si-ref-070",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 22.666666666666668, "liner_thickness_um": 0.5, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 76.3310430079408, "kz": 236.43040119694857},
+    "candidate": {"kx": 76.75782959398248, "kz": 236.43040119694857},
+    "fem8": {"kx": 76.33123020768961, "kz": 236.43032010274922},
+    "fem10": {"kx": 76.33111767634428, "kz": 236.43036794341785}
+  },
+  {
+    "case": "cu-si-ref-071",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 24, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 67.7247173505795, "kz": 220.0067925436663},
+    "candidate": {"kx": 68.2841950238932, "kz": 220.0067925436663},
+    "fem8": {"kx": 67.72493281989605, "kz": 220.00672685908512},
+    "fem10": {"kx": 67.72480276744659, "kz": 220.0067656090685}
+  },
+  {
+    "case": "cu-si-ref-072",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 26.666666666666668, "liner_thickness_um": 2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 63.05169847805255, "kz": 194.24049679647402},
+    "candidate": {"kx": 63.691572558717134, "kz": 194.24049679647402},
+    "fem8": {"kx": 63.05193030509236, "kz": 194.24045528739046},
+    "fem10": {"kx": 63.05179008061831, "kz": 194.24047977525314}
+  },
+  {
+    "case": "cu-si-ref-073",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 20, "liner_thickness_um": 0, "metal": "core", "base": "matrix",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700}
+      }
+    },
+    "baseline": {"kx": 236.7327290917598, "kz": 270.63715789784806},
+    "candidate": {"kx": 236.30031976113582, "kz": 270.63715789784806},
+    "fem8": {"kx": 236.7326652236623, "kz": 270.63704470881424},
+    "fem10": {"kx": 236.7327060126442, "kz": 270.63711148352894}
+  },
+  {
+    "case": "cu-si-ref-074",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 20.049999999999997, "liner_thickness_um": 0.02, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 188.00789310289466, "kz": 269.6644002602895},
+    "candidate": {"kx": 188.01980063698147, "kz": 269.6644002602895},
+    "fem8": {"kx": 188.00788395853655, "kz": 269.6642879839602},
+    "fem10": {"kx": 188.00788927009756, "kz": 269.664354220266}
+  },
+  {
+    "case": "cu-si-ref-075",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 20.125, "liner_thickness_um": 0.05, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 149.42736662427936, "kz": 268.21883571928885},
+    "candidate": {"kx": 149.42738307802395, "kz": 268.21883571928885},
+    "fem8": {"kx": 149.4274030157772, "kz": 268.21872479926895},
+    "fem10": {"kx": 149.42738161259112, "kz": 268.21879023541413}
+  },
+  {
+    "case": "cu-si-ref-076",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 20.249999999999996, "liner_thickness_um": 0.1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 117.79152240602492, "kz": 265.8451589198128},
+    "candidate": {"kx": 117.87356538580934, "kz": 265.8451589198128},
+    "fem8": {"kx": 117.79160832384984, "kz": 265.8450502268931},
+    "fem10": {"kx": 117.79155631432222, "kz": 265.84511434918284}
+  },
+  {
+    "case": "cu-si-ref-077",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 20.499999999999996, "liner_thickness_um": 0.2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 91.24987438319339, "kz": 261.2274057579799},
+    "candidate": {"kx": 91.59534317331884, "kz": 261.2274057579799},
+    "fem8": {"kx": 91.25001315486217, "kz": 261.2273013977394},
+    "fem10": {"kx": 91.24992373466685, "kz": 261.2273629640455}
+  },
+  {
+    "case": "cu-si-ref-078",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 21.25, "liner_thickness_um": 0.5, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 68.61071036922291, "kz": 248.33858980630598},
+    "candidate": {"kx": 69.37856113902669, "kz": 248.33858980630598},
+    "fem8": {"kx": 68.6109017537379, "kz": 248.33849753912267},
+    "fem10": {"kx": 68.610768794466, "kz": 248.3385519712307}
+  },
+  {
+    "case": "cu-si-ref-079",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 22.5, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 59.388697829014234, "kz": 229.65217284968256},
+    "candidate": {"kx": 60.388576812452925, "kz": 229.65217284968256},
+    "fem8": {"kx": 59.388912425267115, "kz": 229.65209811522814},
+    "fem10": {"kx": 59.38875814639652, "kz": 229.65214220408026}
+  },
+  {
+    "case": "cu-si-ref-080",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 25, "liner_thickness_um": 2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 54.4047921029023, "kz": 200.33585413287716},
+    "candidate": {"kx": 55.54422210016431, "kz": 200.33585413287716},
+    "fem8": {"kx": 54.40501978328654, "kz": 200.33580690474045},
+    "fem10": {"kx": 54.404853106945005, "kz": 200.33583476652424}
+  },
+  {
+    "case": "cu-si-ref-081",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 18.823529411764707, "liner_thickness_um": 0, "metal": "core", "base": "matrix",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700}
+      }
+    },
+    "baseline": {"kx": 252.03807772547376, "kz": 286.1880415331175},
+    "candidate": {"kx": 251.1768264987773, "kz": 286.1880415331175},
+    "fem8": {"kx": 252.03801920460307, "kz": 286.1879137532989},
+    "fem10": {"kx": 252.03808015493289, "kz": 286.1879891357282}
+  },
+  {
+    "case": "cu-si-ref-082",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 18.870588235294118, "liner_thickness_um": 0.02, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 193.61082996680966, "kz": 285.0898893563424},
+    "candidate": {"kx": 193.63361695323127, "kz": 285.0898893563424},
+    "fem8": {"kx": 193.61081386094153, "kz": 285.0897626068707},
+    "fem10": {"kx": 193.61082252448222, "kz": 285.0898373814843}
+  },
+  {
+    "case": "cu-si-ref-083",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 18.94117647058824, "liner_thickness_um": 0.05, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 149.35369788022103, "kz": 283.4579825112284},
+    "candidate": {"kx": 149.3537281907347, "kz": 283.4579825112284},
+    "fem8": {"kx": 149.35373900880833, "kz": 283.45785729291185},
+    "fem10": {"kx": 149.35371481808494, "kz": 283.4579311642332}
+  },
+  {
+    "case": "cu-si-ref-084",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 19.058823529411764, "liner_thickness_um": 0.1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 114.07849983458895, "kz": 280.77832393681985},
+    "candidate": {"kx": 114.22610177632207, "kz": 280.77832393681985},
+    "fem8": {"kx": 114.07858338119183, "kz": 280.7782012327153},
+    "fem10": {"kx": 114.07852221898834, "kz": 280.7782736207732}
+  },
+  {
+    "case": "cu-si-ref-085",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 19.294117647058822, "liner_thickness_um": 0.2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 85.07052374868871, "kz": 275.5653135314694},
+    "candidate": {"kx": 85.68075757050124, "kz": 275.5653135314694},
+    "fem8": {"kx": 85.0705979665122, "kz": 275.5651957185318},
+    "fem10": {"kx": 85.07048941489477, "kz": 275.56526522108686}
+  },
+  {
+    "case": "cu-si-ref-086",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 20, "liner_thickness_um": 0.5, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 60.69696605803613, "kz": 261.01504864852507},
+    "candidate": {"kx": 62.03329841816661, "kz": 261.01504864852507},
+    "fem8": {"kx": 60.69696027718651, "kz": 261.0149444875326},
+    "fem10": {"kx": 60.69679418311746, "kz": 261.0150059362623}
+  },
+  {
+    "case": "cu-si-ref-087",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 21.176470588235293, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 50.858037056136055, "kz": 239.9198357560869},
+    "candidate": {"kx": 52.58794648973927, "kz": 239.9198357560869},
+    "fem8": {"kx": 50.8579728090364, "kz": 239.9197513878971},
+    "fem10": {"kx": 50.857777902266406, "kz": 239.9198011600564}
+  },
+  {
+    "case": "cu-si-ref-088",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 23.529411764705884, "liner_thickness_um": 2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 45.5622255876521, "kz": 206.8244603296933},
+    "candidate": {"kx": 47.527287357141105, "kz": 206.8244603296933},
+    "fem8": {"kx": 45.56212451772125, "kz": 206.82440701355193},
+    "fem10": {"kx": 45.56191275583209, "kz": 206.82443846690236}
+  },
+  {
+    "case": "cu-si-ref-089",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 17.77777777777778, "liner_thickness_um": 0, "metal": "core", "base": "matrix",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700}
+      }
+    },
+    "baseline": {"kx": 269.9403933349074, "kz": 302.6814029644639},
+    "candidate": {"kx": 268.26031912724466, "kz": 302.6814029644639},
+    "fem8": {"kx": 269.9406338338408, "kz": 302.68125970957897},
+    "fem10": {"kx": 269.94072035894567, "kz": 302.68134422135137}
+  },
+  {
+    "case": "cu-si-ref-090",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 17.82222222222222, "liner_thickness_um": 0.02, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 199.75263467383652, "kz": 301.4502565794289},
+    "candidate": {"kx": 199.79508014669847, "kz": 301.4502565794289},
+    "fem8": {"kx": 199.7526029625959, "kz": 301.4501144796988},
+    "fem10": {"kx": 199.75261594136626, "kz": 301.4501983099931}
+  },
+  {
+    "case": "cu-si-ref-091",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 17.88888888888889, "liner_thickness_um": 0.05, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 149.27559475265178, "kz": 299.62071395722495},
+    "candidate": {"kx": 149.27564895741028, "kz": 299.62071395722495},
+    "fem8": {"kx": 149.27564091880393, "kz": 299.6205735740886},
+    "fem10": {"kx": 149.27561375343552, "kz": 299.6206563916985}
+  },
+  {
+    "case": "cu-si-ref-092",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 18, "liner_thickness_um": 0.1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 110.20603705496099, "kz": 296.61652925788803},
+    "candidate": {"kx": 110.464577383284, "kz": 296.61652925788803},
+    "fem8": {"kx": 110.20598841297412, "kz": 296.6163916934279},
+    "fem10": {"kx": 110.20591463495184, "kz": 296.6164728482205}
+  },
+  {
+    "case": "cu-si-ref-093",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 18.22222222222222, "liner_thickness_um": 0.2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 78.66271392392883, "kz": 290.7721854124432},
+    "candidate": {"kx": 79.71615641249234, "kz": 290.7721854124432},
+    "fem8": {"kx": 78.66200759275293, "kz": 290.7720533314864},
+    "fem10": {"kx": 78.66186734872954, "kz": 290.7721312513171}
+  },
+  {
+    "case": "cu-si-ref-094",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 18.88888888888889, "liner_thickness_um": 0.5, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 52.4802050766293, "kz": 274.45977772360595},
+    "candidate": {"kx": 54.76192483339234, "kz": 274.45977772360595},
+    "fem8": {"kx": 52.478118929840626, "kz": 274.459660947983},
+    "fem10": {"kx": 52.47789085799387, "kz": 274.45972983857644}
+  },
+  {
+    "case": "cu-si-ref-095",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 20, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 41.98143294898023, "kz": 250.8097812628795},
+    "candidate": {"kx": 44.92273499926612, "kz": 250.8097812628795},
+    "fem8": {"kx": 41.97850032014591, "kz": 250.80968667709567},
+    "fem10": {"kx": 41.97822628890516, "kz": 250.80974247699714}
+  },
+  {
+    "case": "cu-si-ref-096",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 22.22222222222222, "liner_thickness_um": 2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 36.347326750981644, "kz": 213.70631538692263},
+    "candidate": {"kx": 39.680708512777414, "kz": 213.70631538692263},
+    "fem8": {"kx": 36.343879195093955, "kz": 213.7062556138317},
+    "fem10": {"kx": 36.34357793899738, "kz": 213.70629087638684}
+  },
+  {
+    "case": "cu-si-ref-097",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 16.842105263157894, "liner_thickness_um": 0, "metal": "core", "base": "matrix",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700}
+      }
+    },
+    "baseline": {"kx": 291.22074213443494, "kz": 320.11724219188727},
+    "candidate": {"kx": 287.9766198348779, "kz": 320.11724219188727},
+    "fem8": {"kx": 291.224089827549, "kz": 320.1170825776391},
+    "fem10": {"kx": 291.2242026512774, "kz": 320.11717674047253}
+  },
+  {
+    "case": "cu-si-ref-098",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 16.88421052631579, "liner_thickness_um": 0.02, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 206.4760798813466, "kz": 318.74550192954877},
+    "candidate": {"kx": 206.55352269662484, "kz": 318.74550192954877},
+    "fem8": {"kx": 206.47597128403245, "kz": 318.7453436023718},
+    "fem10": {"kx": 206.47599003155048, "kz": 318.7454370059447}
+  },
+  {
+    "case": "cu-si-ref-099",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 16.947368421052634, "liner_thickness_um": 0.05, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 149.1930573004026, "kz": 316.7070300572784},
+    "candidate": {"kx": 149.19315232924632, "kz": 316.7070300572784},
+    "fem8": {"kx": 149.19310867804677, "kz": 316.70687364270145},
+    "fem10": {"kx": 149.19307833622383, "kz": 316.70696591795047}
+  },
+  {
+    "case": "cu-si-ref-100",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 17.05263157894737, "liner_thickness_um": 0.1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 106.15482092910962, "kz": 313.35977488301717},
+    "candidate": {"kx": 106.60283503222517, "kz": 313.35977488301717},
+    "fem8": {"kx": 106.15326188206078, "kz": 313.35962160906223},
+    "fem10": {"kx": 106.15316712423567, "kz": 313.359712031503}
+  },
+  {
+    "case": "cu-si-ref-101",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 17.263157894736842, "liner_thickness_um": 0.2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 71.91301970251398, "kz": 306.84802140090125},
+    "candidate": {"kx": 73.73044131279357, "kz": 306.84802140090125},
+    "fem8": {"kx": 71.90358029094331, "kz": 306.8478742366674},
+    "fem10": {"kx": 71.90336827581636, "kz": 306.8479610547597}
+  },
+  {
+    "case": "cu-si-ref-102",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 17.894736842105264, "liner_thickness_um": 0.5, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 43.66602391759631, "kz": 288.6727770315486},
+    "candidate": {"kx": 47.598356680963825, "kz": 288.6727770315486},
+    "fem8": {"kx": 43.63992119492636, "kz": 288.67264692039083},
+    "fem10": {"kx": 43.639522964721635, "kz": 288.67272367820107}
+  },
+  {
+    "case": "cu-si-ref-103",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 18.947368421052634, "liner_thickness_um": 1, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 32.35690127038488, "kz": 262.32200937006013},
+    "candidate": {"kx": 37.42596851785776, "kz": 262.32200937006013},
+    "fem8": {"kx": 32.320367825115824, "kz": 262.32190398281216},
+    "fem10": {"kx": 32.31986250240516, "kz": 262.32196615497844}
+  },
+  {
+    "case": "cu-si-ref-104",
+    "input": {
+      "type": "tsv", "diameter_um": 16, "height_um": 40, "pitch_um": 21.05263157894737, "liner_thickness_um": 2, "metal": "core", "base": "matrix", "liner": "shell",
+      "materials": {
+        "core": {"k_w_mk": 390, "density_kg_m3": 8930, "specific_heat_j_kgk": 385},
+        "matrix": {"k_w_mk": 150, "density_kg_m3": 2330, "specific_heat_j_kgk": 700},
+        "shell": {"k_w_mk": 1.5, "density_kg_m3": 2200, "specific_heat_j_kgk": 745}
+      }
+    },
+    "baseline": {"kx": 26.29245867151172, "kz": 220.981419304565},
+    "candidate": {"kx": 32.03628251143694, "kz": 220.981419304565},
+    "fem8": {"kx": 26.24955761656754, "kz": 220.9813527055219},
+    "fem10": {"kx": 26.248987222285237, "kz": 220.98139199498962}
+  }
+]

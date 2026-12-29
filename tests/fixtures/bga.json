@@ -1,0 +1,1458 @@
+[
+  {
+    "case": "pb-r1000-bench-01",
+    "input": {
+      "type": "bga", "diameter_um": 320, "height_um": 176, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 36, "density_kg_m3": 10750, "specific_heat_j_kgk": 142},
+        "matrix": {"k_w_mk": 0.036, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.04174786385895608, "kz": 2.5339267732198283},
+    "candidate": {"kx": 0.041752489811262165, "kz": 2.5339299797838786},
+    "fem8": {"kx": 0.041743776486761405, "kz": 2.533799774230458},
+    "fem10": {"kx": 0.04174368109904706, "kz": 2.533790111874584}
+  },
+  {
+    "case": "pb-r1000-bench-02",
+    "input": {
+      "type": "bga", "diameter_um": 540, "height_um": 469.8, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 36, "density_kg_m3": 10750, "specific_heat_j_kgk": 142},
+        "matrix": {"k_w_mk": 0.036, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.05277605640809013, "kz": 4.445171282446397},
+    "candidate": {"kx": 0.05276899507610912, "kz": 4.445240157352857},
+    "fem8": {"kx": 0.05275359781794096, "kz": 4.444018682913217},
+    "fem10": {"kx": 0.05275353954074852, "kz": 4.443740503243612}
+  },
+  {
+    "case": "pb-r1000-bench-03",
+    "input": {
+      "type": "bga", "diameter_um": 800, "height_um": 576, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 36, "density_kg_m3": 10750, "specific_heat_j_kgk": 142},
+        "matrix": {"k_w_mk": 0.036, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.09370278598541408, "kz": 13.27944452252097},
+    "candidate": {"kx": 0.09360704275531594, "kz": 13.279514144754426},
+    "fem8": {"kx": 0.09352377001998215, "kz": 13.276467164887404},
+    "fem10": {"kx": 0.0935238441418209, "kz": 13.276263760606161}
+  },
+  {
+    "case": "pb-r1000-bench-04",
+    "input": {
+      "type": "bga", "diameter_um": 940, "height_um": 911.8, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 36, "density_kg_m3": 10750, "specific_heat_j_kgk": 142},
+        "matrix": {"k_w_mk": 0.036, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.14305811860532266, "kz": 6.964366013864023},
+    "candidate": {"kx": 0.14350650965080078, "kz": 6.9646228297819475},
+    "fem8": {"kx": 0.14343717518600813, "kz": 6.968113182446377},
+    "fem10": {"kx": 0.1434425275330625, "kz": 6.9660588395904695}
+  },
+  {
+    "case": "pb-r1000-bench-05",
+    "input": {
+      "type": "bga", "diameter_um": 985, "height_um": 472.8, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 36, "density_kg_m3": 10750, "specific_heat_j_kgk": 142},
+        "matrix": {"k_w_mk": 0.036, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.3409418147171074, "kz": 24.723134556962933},
+    "candidate": {"kx": 0.34050993250781847, "kz": 24.723190361748767},
+    "fem8": {"kx": 0.34018360826918925, "kz": 24.722737776123786},
+    "fem10": {"kx": 0.3401923820972492, "kz": 24.72268767378331}
+  },
+  {
+    "case": "pb-r1000-bench-06",
+    "input": {
+      "type": "bga", "diameter_um": 985, "height_um": 983.03, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 36, "density_kg_m3": 10750, "specific_heat_j_kgk": 142},
+        "matrix": {"k_w_mk": 0.036, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.2124076789425048, "kz": 2.3083325163619883},
+    "candidate": {"kx": 0.21351814048533865, "kz": 2.3088277564558504},
+    "fem8": {"kx": 0.21340160953168474, "kz": 2.3157594162422845},
+    "fem10": {"kx": 0.21343554677698523, "kz": 2.3124299629569838}
+  },
+  {
+    "case": "pb-r1200-check-01",
+    "input": {
+      "type": "bga", "diameter_um": 200, "height_um": 64, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 36, "density_kg_m3": 10750, "specific_heat_j_kgk": 142},
+        "matrix": {"k_w_mk": 0.03, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.031883507610983054, "kz": 1.1147177419398882},
+    "candidate": {"kx": 0.03189609845204712, "kz": 1.1147180720465772},
+    "fem8": {"kx": 0.031883488834892726, "kz": 1.114721117622876},
+    "fem10": {"kx": 0.03188341470942616, "kz": 1.1147208744880526}
+  },
+  {
+    "case": "pb-r1200-check-02",
+    "input": {
+      "type": "bga", "diameter_um": 420, "height_um": 288.54, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 36, "density_kg_m3": 10750, "specific_heat_j_kgk": 142},
+        "matrix": {"k_w_mk": 0.03, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.038356507556772085, "kz": 3.8352512015566385},
+    "candidate": {"kx": 0.03835189553588975, "kz": 3.835262029365032},
+    "fem8": {"kx": 0.038344640946485035, "kz": 3.834550803681222},
+    "fem10": {"kx": 0.03834456469473913, "kz": 3.834506043082999}
+  },
+  {
+    "case": "pb-r1200-check-03",
+    "input": {
+      "type": "bga", "diameter_um": 510, "height_um": 476.85, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 36, "density_kg_m3": 10750, "specific_heat_j_kgk": 142},
+        "matrix": {"k_w_mk": 0.03, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.041774911202798325, "kz": 2.924890029291049},
+    "candidate": {"kx": 0.04178057613045426, "kz": 2.924923928286274},
+    "fem8": {"kx": 0.04176944439371007, "kz": 2.925031244393148},
+    "fem10": {"kx": 0.0417693935911351, "kz": 2.924605342851369}
+  },
+  {
+    "case": "pb-r1200-check-04",
+    "input": {
+      "type": "bga", "diameter_um": 630, "height_um": 602.28, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 36, "density_kg_m3": 10750, "specific_heat_j_kgk": 142},
+        "matrix": {"k_w_mk": 0.03, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.04984147540526023, "kz": 3.732540003074153},
+    "candidate": {"kx": 0.04985659066320048, "kz": 3.7325360430354},
+    "fem8": {"kx": 0.049833691519964696, "kz": 3.7335819218219704},
+    "fem10": {"kx": 0.04983373785191736, "kz": 3.732784927356723}
+  },
+  {
+    "case": "pb-r1200-check-05",
+    "input": {
+      "type": "bga", "diameter_um": 760, "height_um": 759.468, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 36, "density_kg_m3": 10750, "specific_heat_j_kgk": 142},
+        "matrix": {"k_w_mk": 0.03, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.06350397952598963, "kz": 0.8995140709779822},
+    "candidate": {"kx": 0.06353989717146616, "kz": 0.8985484445291191},
+    "fem8": {"kx": 0.06349795017629319, "kz": 0.9029965552892939},
+    "fem10": {"kx": 0.06349847196140693, "kz": 0.9009600713340965}
+  },
+  {
+    "case": "pb-r1200-check-06",
+    "input": {
+      "type": "bga", "diameter_um": 805, "height_um": 800.17, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 36, "density_kg_m3": 10750, "specific_heat_j_kgk": 142},
+        "matrix": {"k_w_mk": 0.03, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.071034971005944, "kz": 2.467786607120632},
+    "candidate": {"kx": 0.07106771775162991, "kz": 2.4671434448162803},
+    "fem8": {"kx": 0.07102101034506125, "kz": 2.471752553908686},
+    "fem10": {"kx": 0.0710217714952762, "kz": 2.4696234776875965}
+  },
+  {
+    "case": "pb-r1200-check-07",
+    "input": {
+      "type": "bga", "diameter_um": 918, "height_um": 674.73, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 36, "density_kg_m3": 10750, "specific_heat_j_kgk": 142},
+        "matrix": {"k_w_mk": 0.03, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.12232399007229716, "kz": 17.107220059888608},
+    "candidate": {"kx": 0.12218084518428829, "kz": 17.107338414815523},
+    "fem8": {"kx": 0.12207907735712119, "kz": 17.103060429446206},
+    "fem10": {"kx": 0.12207969969888315, "kz": 17.1027620934484}
+  },
+  {
+    "case": "pb-r1200-check-08",
+    "input": {
+      "type": "bga", "diameter_um": 960, "height_um": 388.8, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 36, "density_kg_m3": 10750, "specific_heat_j_kgk": 142},
+        "matrix": {"k_w_mk": 0.03, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.21254281766686173, "kz": 24.31024018943896},
+    "candidate": {"kx": 0.21248193623045297, "kz": 24.31025830970213},
+    "fem8": {"kx": 0.2122628058941658, "kz": 24.310228715753365},
+    "fem10": {"kx": 0.2122647568174272, "kz": 24.310206602405316}
+  },
+  {
+    "case": "pb-r1200-check-09",
+    "input": {
+      "type": "bga", "diameter_um": 982, "height_um": 908.35, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 36, "density_kg_m3": 10750, "specific_heat_j_kgk": 142},
+        "matrix": {"k_w_mk": 0.03, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.17850240540551057, "kz": 11.471588601309064},
+    "candidate": {"kx": 0.1795739757358102, "kz": 11.47207859693475},
+    "fem8": {"kx": 0.17946317609959125, "kz": 11.471371165684749},
+    "fem10": {"kx": 0.17948816034358445, "kz": 11.469939713231437}
+  },
+  {
+    "case": "pb-r1200-check-10",
+    "input": {
+      "type": "bga", "diameter_um": 992, "height_um": 634.88, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 36, "density_kg_m3": 10750, "specific_heat_j_kgk": 142},
+        "matrix": {"k_w_mk": 0.03, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.2843829241534442, "kz": 22.34302424039959},
+    "candidate": {"kx": 0.2843252837754631, "kz": 22.343153079082665},
+    "fem8": {"kx": 0.28406714527167615, "kz": 22.34016666965468},
+    "fem10": {"kx": 0.2840979367302596, "kz": 22.33998956271019}
+  },
+  {
+    "case": "sac-air-11",
+    "input": {
+      "type": "bga", "diameter_um": 280, "height_um": 106.4, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.029374296269491545, "kz": 3.427572738957562},
+    "candidate": {"kx": 0.029386401191584314, "kz": 3.427573405383114},
+    "fem8": {"kx": 0.02937384427606143, "kz": 3.4275780633144364},
+    "fem10": {"kx": 0.029373780106590176, "kz": 3.4275757881501145}
+  },
+  {
+    "case": "sac-air-12",
+    "input": {
+      "type": "bga", "diameter_um": 280, "height_um": 170.8, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.02917916071075446, "kz": 3.0057910554913123},
+    "candidate": {"kx": 0.02918076068956336, "kz": 3.0057944505190624},
+    "fem8": {"kx": 0.02917620200374742, "kz": 3.0054946556970936},
+    "fem10": {"kx": 0.029176126739427106, "kz": 3.005475843335587}
+  },
+  {
+    "case": "sac-air-13",
+    "input": {
+      "type": "bga", "diameter_um": 280, "height_um": 229.6, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.02895501968198138, "kz": 2.2445937914844567},
+    "candidate": {"kx": 0.028953909106704586, "kz": 2.2446059644443555},
+    "fem8": {"kx": 0.028951234926344382, "kz": 2.243906646486811},
+    "fem10": {"kx": 0.028951144812377084, "kz": 2.2438215734731064}
+  },
+  {
+    "case": "sac-air-14",
+    "input": {
+      "type": "bga", "diameter_um": 280, "height_um": 249.2, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.02887215168667083, "kz": 1.822822940226395},
+    "candidate": {"kx": 0.028872598146696737, "kz": 1.8228377660115636},
+    "fem8": {"kx": 0.028869869234346517, "kz": 1.8224408756357375},
+    "fem10": {"kx": 0.028869767178345492, "kz": 1.8222963269953965}
+  },
+  {
+    "case": "sac-air-15",
+    "input": {
+      "type": "bga", "diameter_um": 280, "height_um": 270.2, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.02877990380297042, "kz": 1.0976869496881778},
+    "candidate": {"kx": 0.028783124535449046, "kz": 1.097678936561206},
+    "fem8": {"kx": 0.028780328069556195, "kz": 1.0981777339474554},
+    "fem10": {"kx": 0.028780188901183505, "kz": 1.0978872054583169}
+  },
+  {
+    "case": "sac-air-16",
+    "input": {
+      "type": "bga", "diameter_um": 280, "height_um": 279.16, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.02873992394663241, "kz": 0.37081563730198},
+    "candidate": {"kx": 0.02874422733514986, "kz": 0.3707128436505942},
+    "fem8": {"kx": 0.028741746456062388, "kz": 0.3718217933604838},
+    "fem10": {"kx": 0.02874148232543397, "kz": 0.3713299439003668}
+  },
+  {
+    "case": "sac-air-21",
+    "input": {
+      "type": "bga", "diameter_um": 480, "height_um": 182.4, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.03705822444335047, "kz": 10.02226478387501},
+    "candidate": {"kx": 0.03706885448398195, "kz": 10.02226515300852},
+    "fem8": {"kx": 0.03705620802385775, "kz": 10.022280176735162},
+    "fem10": {"kx": 0.037056155182270574, "kz": 10.02227361991466}
+  },
+  {
+    "case": "sac-air-22",
+    "input": {
+      "type": "bga", "diameter_um": 480, "height_um": 292.8, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.036320186834877644, "kz": 8.782743100666663},
+    "candidate": {"kx": 0.03631864707767559, "kz": 8.78274912555098},
+    "fem8": {"kx": 0.03630867214698635, "kz": 8.781870963306561},
+    "fem10": {"kx": 0.03630861274979577, "kz": 8.781816188074083}
+  },
+  {
+    "case": "sac-air-23",
+    "input": {
+      "type": "bga", "diameter_um": 480, "height_um": 393.6, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.035487673028477947, "kz": 6.545755159417188},
+    "candidate": {"kx": 0.03548072368032134, "kz": 6.545786921423243},
+    "fem8": {"kx": 0.03547301978369459, "kz": 6.543731005521748},
+    "fem10": {"kx": 0.03547295984761345, "kz": 6.543483011595609}
+  },
+  {
+    "case": "sac-air-24",
+    "input": {
+      "type": "bga", "diameter_um": 480, "height_um": 427.2, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.03518390281266063, "kz": 5.306265189712018},
+    "candidate": {"kx": 0.035182442826476465, "kz": 5.306305834607147},
+    "fem8": {"kx": 0.03517467645952822, "kz": 5.305132980989261},
+    "fem10": {"kx": 0.03517461859279257, "kz": 5.3047119675848435}
+  },
+  {
+    "case": "sac-air-25",
+    "input": {
+      "type": "bga", "diameter_um": 480, "height_um": 463.2, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.03484827100121968, "kz": 3.1752528862596},
+    "candidate": {"kx": 0.03485709795623455, "kz": 3.1752269935778252},
+    "fem8": {"kx": 0.03484860629822322, "kz": 3.176664386558297},
+    "fem10": {"kx": 0.03484854674969346, "kz": 3.1758223838980277}
+  },
+  {
+    "case": "sac-air-26",
+    "input": {
+      "type": "bga", "diameter_um": 480, "height_um": 478.56, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.034703634996894966, "kz": 1.0391405999575962},
+    "candidate": {"kx": 0.03471713124699392, "kz": 1.0388261820860172},
+    "fem8": {"kx": 0.034708272408800526, "kz": 1.0419061800871998},
+    "fem10": {"kx": 0.03470815246419883, "kz": 1.040537878651884}
+  },
+  {
+    "case": "sac-air-31",
+    "input": {
+      "type": "bga", "diameter_um": 670, "height_um": 254.6, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.052907497826165724, "kz": 19.50213458757041},
+    "candidate": {"kx": 0.05292685181153471, "kz": 19.502134854908046},
+    "fem8": {"kx": 0.05290208591995293, "kz": 19.502164459914535},
+    "fem10": {"kx": 0.052902053483571417, "kz": 19.502151744635544}
+  },
+  {
+    "case": "sac-air-32",
+    "input": {
+      "type": "bga", "diameter_um": 670, "height_um": 408.7, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.050665309392959615, "kz": 17.087110471704754},
+    "candidate": {"kx": 0.05066000738285536, "kz": 17.087121953333416},
+    "fem8": {"kx": 0.050628145768829694, "kz": 17.085410574009355},
+    "fem10": {"kx": 0.05062811074662435, "kz": 17.085304107081623}
+  },
+  {
+    "case": "sac-air-33",
+    "input": {
+      "type": "bga", "diameter_um": 670, "height_um": 549.4, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.04824734402521733, "kz": 12.728661034903158},
+    "candidate": {"kx": 0.048224555403919726, "kz": 12.728724267368706},
+    "fem8": {"kx": 0.04819853995896942, "kz": 12.724712509190585},
+    "fem10": {"kx": 0.04819853272114547, "kz": 12.724230412075668}
+  },
+  {
+    "case": "sac-air-34",
+    "input": {
+      "type": "bga", "diameter_um": 670, "height_um": 596.3, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.04739318898795931, "kz": 10.313686124845226},
+    "candidate": {"kx": 0.04738453132823966, "kz": 10.313767039169063},
+    "fem8": {"kx": 0.047359639861154774, "kz": 10.311470659384982},
+    "fem10": {"kx": 0.0473596628701854, "kz": 10.310652462264828}
+  },
+  {
+    "case": "sac-air-35",
+    "input": {
+      "type": "bga", "diameter_um": 670, "height_um": 646.55, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.0464669698106615, "kz": 6.161690512648482},
+    "candidate": {"kx": 0.04648437397364549, "kz": 6.161643017503637},
+    "fem8": {"kx": 0.04645943133453204, "kz": 6.164416776789355},
+    "fem10": {"kx": 0.04645952644437819, "kz": 6.162782974477225}
+  },
+  {
+    "case": "sac-air-36",
+    "input": {
+      "type": "bga", "diameter_um": 670, "height_um": 667.99, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.04607371496116731, "kz": 1.9997387305697731},
+    "candidate": {"kx": 0.04610218231722152, "kz": 1.9991378880915662},
+    "fem8": {"kx": 0.04607693606372194, "kz": 2.0050180656445136},
+    "fem10": {"kx": 0.04607708585316436, "kz": 2.00239573888096}
+  },
+  {
+    "case": "sac-air-41",
+    "input": {
+      "type": "bga", "diameter_um": 880, "height_um": 334.4, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.10616428297539543, "kz": 33.62431291737995},
+    "candidate": {"kx": 0.10623090237069725, "kz": 33.62431551174647},
+    "fem8": {"kx": 0.10613039037747421, "kz": 33.62436436237159},
+    "fem10": {"kx": 0.10613061504687314, "kz": 33.62434246287099}
+  },
+  {
+    "case": "sac-air-42",
+    "input": {
+      "type": "bga", "diameter_um": 880, "height_um": 536.8, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.09512288568075732, "kz": 29.45806098081452},
+    "candidate": {"kx": 0.09503134352714337, "kz": 29.45809528088692},
+    "fem8": {"kx": 0.09492852621303849, "kz": 29.45512470139757},
+    "fem10": {"kx": 0.09492872513211478, "kz": 29.45494119559786}
+  },
+  {
+    "case": "sac-air-43",
+    "input": {
+      "type": "bga", "diameter_um": 880, "height_um": 721.6, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.08529961366723963, "kz": 21.93898189995602},
+    "candidate": {"kx": 0.08520955371009983, "kz": 21.93911457339364},
+    "fem8": {"kx": 0.08514749129539319, "kz": 21.93214315149293},
+    "fem10": {"kx": 0.08514786342279682, "kz": 21.931312226337567}
+  },
+  {
+    "case": "sac-air-44",
+    "input": {
+      "type": "bga", "diameter_um": 880, "height_um": 783.2, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.08221526252879183, "kz": 17.772661471618083},
+    "candidate": {"kx": 0.08219424756714847, "kz": 17.772833583109072},
+    "fem8": {"kx": 0.08214266339069153, "kz": 17.768803119369714},
+    "fem10": {"kx": 0.0821432254438325, "kz": 17.767393138222815}
+  },
+  {
+    "case": "sac-air-45",
+    "input": {
+      "type": "bga", "diameter_um": 880, "height_um": 849.2, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.07907451733543487, "kz": 10.609473806947502},
+    "candidate": {"kx": 0.07912971621494565, "kz": 10.609511320526419},
+    "fem8": {"kx": 0.07908489784309003, "kz": 10.61418399709636},
+    "fem10": {"kx": 0.07908596247351289, "kz": 10.61137069659438}
+  },
+  {
+    "case": "sac-air-46",
+    "input": {
+      "type": "bga", "diameter_um": 880, "height_um": 877.36, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.07780705321858115, "kz": 3.428796097562479},
+    "candidate": {"kx": 0.07787526573937904, "kz": 3.428211100093134},
+    "fem8": {"kx": 0.07783151166834523, "kz": 3.438101458012721},
+    "fem10": {"kx": 0.07783331695144434, "kz": 3.43361332744579}
+  },
+  {
+    "case": "sac-air-51",
+    "input": {
+      "type": "bga", "diameter_um": 975, "height_um": 370.5, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.23140910700521944, "kz": 41.2699862241888},
+    "candidate": {"kx": 0.2312705837689373, "kz": 41.27000227388681},
+    "fem8": {"kx": 0.23105261268727886, "kz": 41.27005505997414},
+    "fem10": {"kx": 0.23105617843752876, "kz": 41.27002818016634}
+  },
+  {
+    "case": "sac-air-52",
+    "input": {
+      "type": "bga", "diameter_um": 975, "height_um": 594.75, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.18503102501659657, "kz": 36.15547164668017},
+    "candidate": {"kx": 0.18481643211108129, "kz": 36.15555252533256},
+    "fem8": {"kx": 0.18464523888069642, "kz": 36.15188892792938},
+    "fem10": {"kx": 0.1846482479081551, "kz": 36.15166368874108}
+  },
+  {
+    "case": "sac-air-53",
+    "input": {
+      "type": "bga", "diameter_um": 975, "height_um": 799.5, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.1543891098461521, "kz": 26.924892579344075},
+    "candidate": {"kx": 0.1548399250253814, "kz": 26.92514092094704},
+    "fem8": {"kx": 0.15474892474699056, "kz": 26.916557798466215},
+    "fem10": {"kx": 0.15475549745497294, "kz": 26.91553795608337}
+  },
+  {
+    "case": "sac-air-54",
+    "input": {
+      "type": "bga", "diameter_um": 975, "height_um": 867.75, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.1460626951228992, "kz": 21.81015695644754},
+    "candidate": {"kx": 0.14677255600804465, "kz": 21.81050532788088},
+    "fem8": {"kx": 0.14669280443627916, "kz": 21.805528496496162},
+    "fem10": {"kx": 0.14670311022721688, "kz": 21.803798042824834}
+  },
+  {
+    "case": "sac-air-55",
+    "input": {
+      "type": "bga", "diameter_um": 975, "height_um": 940.875, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.1381532319115144, "kz": 13.01614869443073},
+    "candidate": {"kx": 0.13897439514420598, "kz": 13.016544655841384},
+    "fem8": {"kx": 0.13889189062914753, "kz": 13.022238756607964},
+    "fem10": {"kx": 0.13891023481554798, "kz": 13.018786810547958}
+  },
+  {
+    "case": "sac-air-56",
+    "input": {
+      "type": "bga", "diameter_um": 975, "height_um": 972.075, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.1351376989050918, "kz": 4.200212896166154},
+    "candidate": {"kx": 0.13588147567164677, "kz": 4.200411855639664},
+    "fem8": {"kx": 0.1357884754396575, "kz": 4.212455300135727},
+    "fem10": {"kx": 0.13581517321210212, "kz": 4.206957428895823}
+  },
+  {
+    "case": "sac-air-cell-01",
+    "input": {
+      "type": "bga", "diameter_um": 900, "height_um": 500, "pitch_um": 1270, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.05603027956401228, "kz": 19.934680158034464},
+    "candidate": {"kx": 0.05603442815756692, "kz": 19.93468745111682},
+    "fem8": {"kx": 0.05599347927655278, "kz": 19.933583690920052},
+    "fem10": {"kx": 0.05599345348120963, "kz": 19.933504474362472}
+  },
+  {
+    "case": "sac-air-cell-02",
+    "input": {
+      "type": "bga", "diameter_um": 500, "height_um": 250, "pitch_um": 800, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.04707964755463778, "kz": 16.064303374411146},
+    "candidate": {"kx": 0.04708890070283534, "kz": 16.06430609248398},
+    "fem8": {"kx": 0.04706532705868083, "kz": 16.06390857991866},
+    "fem10": {"kx": 0.04706528377165204, "kz": 16.06386921062416}
+  },
+  {
+    "case": "sac-air-cell-03",
+    "input": {
+      "type": "bga", "diameter_um": 500, "height_um": 400, "pitch_um": 800, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.04451830283748727, "kz": 11.57024228938127},
+    "candidate": {"kx": 0.044500416709330956, "kz": 11.570290413709543},
+    "fem8": {"kx": 0.044480501747881075, "kz": 11.566721749885124},
+    "fem10": {"kx": 0.044480472920769135, "kz": 11.566359333968423}
+  },
+  {
+    "case": "sac-air-cell-04",
+    "input": {
+      "type": "bga", "diameter_um": 500, "height_um": 450, "pitch_um": 800, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.043563773818582376, "kz": 8.610504016245674},
+    "candidate": {"kx": 0.04356093855521854, "kz": 8.610572659876258},
+    "fem8": {"kx": 0.04354190422181952, "kz": 8.608986347733964},
+    "fem10": {"kx": 0.04354190454522944, "kz": 8.608214588714798}
+  },
+  {
+    "case": "sac-air-cell-05",
+    "input": {
+      "type": "bga", "diameter_um": 500, "height_um": 475, "pitch_um": 800, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.04307643357421017, "kz": 6.311992908917775},
+    "candidate": {"kx": 0.043087674020760476, "kz": 6.312007207761433},
+    "fem8": {"kx": 0.04306833546302241, "kz": 6.31331299705186},
+    "fem10": {"kx": 0.04306836619697869, "kz": 6.312102890865981}
+  },
+  {
+    "case": "sac-air-cell-06",
+    "input": {
+      "type": "bga", "diameter_um": 500, "height_um": 490, "pitch_um": 800, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.04278342622957447, "kz": 4.150690139041948},
+    "candidate": {"kx": 0.04280369247987696, "kz": 4.150529744206152},
+    "fem8": {"kx": 0.0427839866288233, "kz": 4.154133312590157},
+    "fem10": {"kx": 0.04278404582437882, "kz": 4.152418806011202}
+  },
+  {
+    "case": "sac-air-cell-07",
+    "input": {
+      "type": "bga", "diameter_um": 500, "height_um": 495, "pitch_um": 800, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.04268600969117295, "kz": 3.0180805434800475},
+    "candidate": {"kx": 0.042709102321994596, "kz": 3.0177628411937025},
+    "fem8": {"kx": 0.04268926788814149, "kz": 3.022194370911049},
+    "fem10": {"kx": 0.04268933608504483, "kz": 3.020200785590464}
+  },
+  {
+    "case": "sac-air-hold-01",
+    "input": {
+      "type": "bga", "diameter_um": 320, "height_um": 134.4, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.0304204164659474, "kz": 4.3995973245721895},
+    "candidate": {"kx": 0.030430156758365693, "kz": 4.39959820470159},
+    "fem8": {"kx": 0.03041937488013816, "kz": 4.399585846574544},
+    "fem10": {"kx": 0.030419311186595622, "kz": 4.399580993820111}
+  },
+  {
+    "case": "sac-air-hold-02",
+    "input": {
+      "type": "bga", "diameter_um": 520, "height_um": 327.6, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.03842713981545521, "kz": 10.121482785816978},
+    "candidate": {"kx": 0.03842360439563089, "kz": 10.121491206205521},
+    "fem8": {"kx": 0.038411313636986584, "kz": 10.120274962189814},
+    "fem10": {"kx": 0.03841125756524269, "kz": 10.1202006989034}
+  },
+  {
+    "case": "sac-air-hold-03",
+    "input": {
+      "type": "bga", "diameter_um": 720, "height_um": 604.8, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.05327109139755979, "kz": 13.988822112396672},
+    "candidate": {"kx": 0.05324068405177168, "kz": 13.988904733988921},
+    "fem8": {"kx": 0.05320662636094077, "kz": 13.984548766703364},
+    "fem10": {"kx": 0.053206657584868006, "kz": 13.983903494168771}
+  },
+  {
+    "case": "sac-air-hold-04",
+    "input": {
+      "type": "bga", "diameter_um": 870, "height_um": 626.4, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.08630433328413868, "kz": 25.572949833993928},
+    "candidate": {"kx": 0.08618139705842046, "kz": 25.573020157981556},
+    "fem8": {"kx": 0.08610208996308262, "kz": 25.567153526916485},
+    "fem10": {"kx": 0.08610229627479851, "kz": 25.5667595633746}
+  },
+  {
+    "case": "sac-air-hold-05",
+    "input": {
+      "type": "bga", "diameter_um": 680, "height_um": 632.4, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.0478001552264222, "kz": 8.692624680994},
+    "candidate": {"kx": 0.04780419455650433, "kz": 8.692687066197534},
+    "fem8": {"kx": 0.04777805659635469, "kz": 8.692657099216344},
+    "fem10": {"kx": 0.04777811937502528, "kz": 8.691476200074307}
+  },
+  {
+    "case": "sac-air-hold-06",
+    "input": {
+      "type": "bga", "diameter_um": 840, "height_um": 806.4, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.06931113995008793, "kz": 10.278980109926813},
+    "candidate": {"kx": 0.06932694211088902, "kz": 10.279000695351513},
+    "fem8": {"kx": 0.06928311755297119, "kz": 10.282595901958151},
+    "fem10": {"kx": 0.06928371616070664, "kz": 10.280171378792861}
+  },
+  {
+    "case": "sac-air-hold-07",
+    "input": {
+      "type": "bga", "diameter_um": 500, "height_um": 487.5, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.03568030987585823, "kz": 2.952580144747718},
+    "candidate": {"kx": 0.0356916708759404, "kz": 2.9525084493442026},
+    "fem8": {"kx": 0.03568201565083732, "kz": 2.954570189176232},
+    "fem10": {"kx": 0.03568196466359714, "kz": 2.9535395139004033}
+  },
+  {
+    "case": "sac-air-hold-08",
+    "input": {
+      "type": "bga", "diameter_um": 780, "height_um": 772.2, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.058154847127316785, "kz": 4.685635428850205},
+    "candidate": {"kx": 0.05818212156247491, "kz": 4.68520996511373},
+    "fem8": {"kx": 0.05814341197149855, "kz": 4.692025103240659},
+    "fem10": {"kx": 0.058143885270322784, "kz": 4.688931391623242}
+  },
+  {
+    "case": "sac-air-hold-09",
+    "input": {
+      "type": "bga", "diameter_um": 960, "height_um": 403.2, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.18318858415442094, "kz": 39.38751309892189},
+    "candidate": {"kx": 0.18310656779348136, "kz": 39.387531192785964},
+    "fem8": {"kx": 0.18291506134097357, "kz": 39.38741317331403},
+    "fem10": {"kx": 0.18291673452181434, "kz": 39.3873701458687}
+  },
+  {
+    "case": "sac-air-hold-10",
+    "input": {
+      "type": "bga", "diameter_um": 600, "height_um": 598.8, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.04093325750271532, "kz": 1.3424208868917131},
+    "candidate": {"kx": 0.04095627844615548, "kz": 1.3418889525530562},
+    "fem8": {"kx": 0.04093897945846937, "kz": 1.3467448915216722},
+    "fem10": {"kx": 0.04093899233592363, "kz": 1.344589395957181}
+  },
+  {
+    "case": "sac-air-probe-01",
+    "input": {
+      "type": "bga", "diameter_um": 350.0, "height_um": 171.5, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.03125936662328686, "kz": 5.0838729522458115},
+    "candidate": {"kx": 0.031265165234749724, "kz": 5.083874415820414},
+    "fem8": {"kx": 0.03125691122075333, "kz": 5.0837689285751715},
+    "fem10": {"kx": 0.031256846436644455, "kz": 5.083757511713141}
+  },
+  {
+    "case": "sac-air-probe-02",
+    "input": {
+      "type": "bga", "diameter_um": 590.0, "height_um": 451.35, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.04215992361947695, "kz": 11.003423232185195},
+    "candidate": {"kx": 0.04214502219282128, "kz": 11.003456781256139},
+    "fem8": {"kx": 0.042128618521358754, "kz": 11.000374596993973},
+    "fem10": {"kx": 0.0421285763444103, "kz": 11.000124038749004}
+  },
+  {
+    "case": "sac-air-probe-03",
+    "input": {
+      "type": "bga", "diameter_um": 780.0, "height_um": 721.5, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.05959745471544488, "kz": 11.788096470409519},
+    "candidate": {"kx": 0.05958796276603979, "kz": 11.788193750164233},
+    "fem8": {"kx": 0.05954761726530902, "kz": 11.787664428938777},
+    "fem10": {"kx": 0.059547828898467436, "kz": 11.78618019287448}
+  },
+  {
+    "case": "sac-air-probe-04",
+    "input": {
+      "type": "bga", "diameter_um": 925.0, "height_um": 518.0, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.12403842562551716, "kz": 33.8392863535412},
+    "candidate": {"kx": 0.12392463193321078, "kz": 33.83932175518238},
+    "fem8": {"kx": 0.1237868226438339, "kz": 33.837321049093944},
+    "fem10": {"kx": 0.1237873422196584, "kz": 33.837181488037494}
+  },
+  {
+    "case": "sac-air-probe-05",
+    "input": {
+      "type": "bga", "diameter_um": 950.0, "height_um": 936.7, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.1097528733910465, "kz": 8.101614259753983},
+    "candidate": {"kx": 0.11018337807855112, "kz": 8.10170194670284},
+    "fem8": {"kx": 0.11012785817213383, "kz": 8.110903680845148},
+    "fem10": {"kx": 0.11013494337841453, "kz": 8.106605578316373}
+  },
+  {
+    "case": "sac-air-probe-06",
+    "input": {
+      "type": "bga", "diameter_um": 970.0, "height_um": 964.18, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.1284181026375074, "kz": 5.7109479193338535},
+    "candidate": {"kx": 0.12910275950513903, "kz": 5.711097451197982},
+    "fem8": {"kx": 0.12902144045904335, "kz": 5.722315723444963},
+    "fem10": {"kx": 0.12904152449491346, "kz": 5.717186766396146}
+  },
+  {
+    "case": "sac-air-probe-07",
+    "input": {
+      "type": "bga", "diameter_um": 990.0, "height_um": 445.5, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.29200614926888274, "kz": 41.32692590140488},
+    "candidate": {"kx": 0.29148856730650463, "kz": 41.32696099831069},
+    "fem8": {"kx": 0.2912215213280974, "kz": 41.326593519153},
+    "fem10": {"kx": 0.29123486827108963, "kz": 41.326530946007786}
+  },
+  {
+    "case": "sac-air-probe-08",
+    "input": {
+      "type": "bga", "diameter_um": 730.0, "height_um": 729.27, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 58.7, "density_kg_m3": 7490, "specific_heat_j_kgk": 232},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.05177987586248145, "kz": 1.4558401617310488},
+    "candidate": {"kx": 0.051811475163851275, "kz": 1.4550804581386114},
+    "fem8": {"kx": 0.051778460923177255, "kz": 1.4622262050724268},
+    "fem10": {"kx": 0.05177878283448856, "kz": 1.4590402540782226}
+  },
+  {
+    "case": "sn-air-cell-01",
+    "input": {
+      "type": "bga", "diameter_um": 800, "height_um": 580, "pitch_um": 1500, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.038731366359217916, "kz": 8.293871368644835},
+    "candidate": {"kx": 0.038721482243612916, "kz": 8.293891548795521},
+    "fem8": {"kx": 0.038709594876461605, "kz": 8.291951950647904},
+    "fem10": {"kx": 0.03870954098300567, "kz": 8.2918186555855}
+  },
+  {
+    "case": "sn-air-cell-02",
+    "input": {
+      "type": "bga", "diameter_um": 800, "height_um": 580, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.06788690870296166, "kz": 18.62852216218144},
+    "candidate": {"kx": 0.06781648147146219, "kz": 18.62857468461196},
+    "fem8": {"kx": 0.06775648940521536, "kz": 18.62419495004856},
+    "fem10": {"kx": 0.06775654511885373, "kz": 18.623895721911378}
+  },
+  {
+    "case": "sn-air-cell-03",
+    "input": {
+      "type": "bga", "diameter_um": 800, "height_um": 580, "pitch_um": 850, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.12333657699643026, "kz": 25.773029629152525},
+    "candidate": {"kx": 0.12324793083146304, "kz": 25.773144763966624},
+    "fem8": {"kx": 0.12314771406805325, "kz": 25.767046762034685},
+    "fem10": {"kx": 0.1231486472800214, "kz": 25.766632754400916}
+  },
+  {
+    "case": "sn-air-ref-01",
+    "input": {
+      "type": "bga", "diameter_um": 250, "height_um": 87.5, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.028693137666114636, "kz": 2.40152997882768},
+    "candidate": {"kx": 0.028706135305724644, "kz": 2.4015304717903234},
+    "fem8": {"kx": 0.028692940414221997, "kz": 2.4015367385362745},
+    "fem10": {"kx": 0.028692876173845448, "kz": 2.401535757858829}
+  },
+  {
+    "case": "sn-air-ref-02",
+    "input": {
+      "type": "bga", "diameter_um": 250, "height_um": 137.5, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.028569305775005764, "kz": 2.182668371915978},
+    "candidate": {"kx": 0.028573214107548258, "kz": 2.1826705701089604},
+    "fem8": {"kx": 0.02856766195239287, "kz": 2.182558032090472},
+    "fem10": {"kx": 0.028567587619594118, "kz": 2.182549686996346}
+  },
+  {
+    "case": "sn-air-ref-03",
+    "input": {
+      "type": "bga", "diameter_um": 250, "height_um": 175, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.028454223634464277, "kz": 1.9031857286756044},
+    "candidate": {"kx": 0.028454053686616437, "kz": 1.9031912967757243},
+    "fem8": {"kx": 0.028451172171047184, "kz": 1.9028087358953534},
+    "fem10": {"kx": 0.028451088964143615, "kz": 1.902783872477585}
+  },
+  {
+    "case": "sn-air-ref-04",
+    "input": {
+      "type": "bga", "diameter_um": 250, "height_um": 200, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.028368598376474582, "kz": 1.6277057809305862},
+    "candidate": {"kx": 0.028367829055326848, "kz": 1.6277154368331634},
+    "fem8": {"kx": 0.028365517192242777, "kz": 1.6272200612852192},
+    "fem10": {"kx": 0.028365425752404125, "kz": 1.627169063227906}
+  },
+  {
+    "case": "sn-air-ref-05",
+    "input": {
+      "type": "bga", "diameter_um": 250, "height_um": 225, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.028276581446891515, "kz": 1.2172055517905984},
+    "candidate": {"kx": 0.028277542020531652, "kz": 1.2172180023778656},
+    "fem8": {"kx": 0.02827508953603527, "kz": 1.2170006176562043},
+    "fem10": {"kx": 0.028274979514052376, "kz": 1.2168918193179914}
+  },
+  {
+    "case": "sn-air-ref-06",
+    "input": {
+      "type": "bga", "diameter_um": 450, "height_um": 157.5, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.035555602054121706, "kz": 7.722493131401681},
+    "candidate": {"kx": 0.035568253333422985, "kz": 7.722493417461947},
+    "fem8": {"kx": 0.035554446684167774, "kz": 7.722514793261552},
+    "fem10": {"kx": 0.0355543932820141, "kz": 7.722511738672866}
+  },
+  {
+    "case": "sn-air-ref-07",
+    "input": {
+      "type": "bga", "diameter_um": 450, "height_um": 247.5, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.03505025203089627, "kz": 7.013381524965276},
+    "candidate": {"kx": 0.035052458543823786, "kz": 7.01338450786087},
+    "fem8": {"kx": 0.03504317216504806, "kz": 7.013023180688985},
+    "fem10": {"kx": 0.0350431119592931, "kz": 7.012996550019591}
+  },
+  {
+    "case": "sn-air-ref-08",
+    "input": {
+      "type": "bga", "diameter_um": 450, "height_um": 315, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.03458608397744069, "kz": 6.1078577589011696},
+    "candidate": {"kx": 0.034580647709145, "kz": 6.107869659561123},
+    "fem8": {"kx": 0.034573324028348056, "kz": 6.106634103700706},
+    "fem10": {"kx": 0.034573260256186705, "kz": 6.106554542516609}
+  },
+  {
+    "case": "sn-air-ref-09",
+    "input": {
+      "type": "bga", "diameter_um": 450, "height_um": 360, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.03424408303784716, "kz": 5.215302716761594},
+    "candidate": {"kx": 0.03423764225750446, "kz": 5.215327495877393},
+    "fem8": {"kx": 0.03423119318032808, "kz": 5.213724461184109},
+    "fem10": {"kx": 0.034231128140979845, "kz": 5.213561170938793}
+  },
+  {
+    "case": "sn-air-ref-10",
+    "input": {
+      "type": "bga", "diameter_um": 450, "height_um": 405, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.03387969476722452, "kz": 3.88528191833565},
+    "candidate": {"kx": 0.03387951055046823, "kz": 3.8853172086080368},
+    "fem8": {"kx": 0.033872991461271235, "kz": 3.884606282040386},
+    "fem10": {"kx": 0.033872925414349296, "kz": 3.8842584763994417}
+  },
+  {
+    "case": "sn-air-ref-11",
+    "input": {
+      "type": "bga", "diameter_um": 600, "height_um": 210, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.04570742004676369, "kz": 13.708576677911255},
+    "candidate": {"kx": 0.045721463644712475, "kz": 13.708576795136043},
+    "fem8": {"kx": 0.04570481072964853, "kz": 13.708615107129116},
+    "fem10": {"kx": 0.04570476843395253, "kz": 13.708609718061165}
+  },
+  {
+    "case": "sn-air-ref-12",
+    "input": {
+      "type": "bga", "diameter_um": 600, "height_um": 330, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.04449191820325862, "kz": 12.44793377253035},
+    "candidate": {"kx": 0.04449543629218725, "kz": 12.447938514424006},
+    "fem8": {"kx": 0.044474677781841276, "kz": 12.447296407306885},
+    "fem10": {"kx": 0.044474630680610985, "kz": 12.447249208894531}
+  },
+  {
+    "case": "sn-air-ref-13",
+    "input": {
+      "type": "bga", "diameter_um": 600, "height_um": 420, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.0433968933366478, "kz": 10.838113194054273},
+    "candidate": {"kx": 0.04338430141216272, "kz": 10.83813402223299},
+    "fem8": {"kx": 0.043365455768807744, "kz": 10.835936886400164},
+    "fem10": {"kx": 0.04336541104302233, "kz": 10.83579581722753}
+  },
+  {
+    "case": "sn-air-ref-14",
+    "input": {
+      "type": "bga", "diameter_um": 600, "height_um": 480, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.04260284770567609, "kz": 9.251347129068977},
+    "candidate": {"kx": 0.042587608398420955, "kz": 9.251391251868501},
+    "fem8": {"kx": 0.042570681339163814, "kz": 9.248539202904292},
+    "fem10": {"kx": 0.042570645493771445, "kz": 9.248249660794768}
+  },
+  {
+    "case": "sn-air-ref-15",
+    "input": {
+      "type": "bga", "diameter_um": 600, "height_um": 540, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.04176862937104539, "kz": 6.8868610691645396},
+    "candidate": {"kx": 0.04176670409798599, "kz": 6.886923997058632},
+    "fem8": {"kx": 0.041750373237652794, "kz": 6.885654043671516},
+    "fem10": {"kx": 0.041750360641374405, "kz": 6.885037607003808}
+  },
+  {
+    "case": "sn-air-ref-16",
+    "input": {
+      "type": "bga", "diameter_um": 750, "height_um": 262.5, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.06552200381645905, "kz": 21.40496971513148},
+    "candidate": {"kx": 0.06555503362797886, "kz": 21.404969726712924},
+    "fem8": {"kx": 0.06551773690233798, "kz": 21.405029706664223},
+    "fem10": {"kx": 0.06551773429360384, "kz": 21.405021312711128}
+  },
+  {
+    "case": "sn-air-ref-17",
+    "input": {
+      "type": "bga", "diameter_um": 750, "height_um": 412.5, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.062389042809734646, "kz": 19.435211449461363},
+    "candidate": {"kx": 0.06239289720158676, "kz": 19.43521965221774},
+    "fem8": {"kx": 0.062340004626507954, "kz": 19.434215078711038},
+    "fem10": {"kx": 0.062339995596468696, "kz": 19.43414142879739}
+  },
+  {
+    "case": "sn-air-ref-18",
+    "input": {
+      "type": "bga", "diameter_um": 750, "height_um": 525, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.05970324413440456, "kz": 16.919850658194093},
+    "candidate": {"kx": 0.05966345284431036, "kz": 16.91988616021671},
+    "fem8": {"kx": 0.05961522370454448, "kz": 16.91644724519011},
+    "fem10": {"kx": 0.059615228089774, "kz": 16.916227084329826}
+  },
+  {
+    "case": "sn-air-ref-19",
+    "input": {
+      "type": "bga", "diameter_um": 750, "height_um": 600, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.05783001462034243, "kz": 14.440500263090637},
+    "candidate": {"kx": 0.057783283989026525, "kz": 14.440573277081606},
+    "fem8": {"kx": 0.057741439672491714, "kz": 14.436104890133032},
+    "fem10": {"kx": 0.0577414754143634, "kz": 14.43565301589446}
+  },
+  {
+    "case": "sn-air-ref-20",
+    "input": {
+      "type": "bga", "diameter_um": 750, "height_um": 675, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.05592560307495665, "kz": 10.745926399278797},
+    "candidate": {"kx": 0.05590834476120938, "kz": 10.746029780035311},
+    "fem8": {"kx": 0.05587131382633949, "kz": 10.74402221177576},
+    "fem10": {"kx": 0.055871427486503755, "kz": 10.743060412831538}
+  },
+  {
+    "case": "sn-air-ref-21",
+    "input": {
+      "type": "bga", "diameter_um": 850, "height_um": 297.5, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.09330979493334873, "kz": 27.486068417003114},
+    "candidate": {"kx": 0.09337590373701468, "kz": 27.486069043350067},
+    "fem8": {"kx": 0.09330041413119752, "kz": 27.486145429343665},
+    "fem10": {"kx": 0.0933005399804713, "kz": 27.48613465851946}
+  },
+  {
+    "case": "sn-air-ref-22",
+    "input": {
+      "type": "bga", "diameter_um": 850, "height_um": 467.5, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.08629453420604154, "kz": 24.9559989716966},
+    "candidate": {"kx": 0.08626914510483127, "kz": 24.95601486305169},
+    "fem8": {"kx": 0.08617532788002416, "kz": 24.954718013333054},
+    "fem10": {"kx": 0.08617543125596286, "kz": 24.954623453622382}
+  },
+  {
+    "case": "sn-air-ref-23",
+    "input": {
+      "type": "bga", "diameter_um": 850, "height_um": 595, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.08075306855711105, "kz": 21.725096512746756},
+    "candidate": {"kx": 0.0806498756868195, "kz": 21.72515168219369},
+    "fem8": {"kx": 0.08057260500937156, "kz": 21.720718838178254},
+    "fem10": {"kx": 0.08057273889053729, "kz": 21.720436163196847}
+  },
+  {
+    "case": "sn-air-ref-24",
+    "input": {
+      "type": "bga", "diameter_um": 850, "height_um": 680, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.07710050419017418, "kz": 18.540424528136445},
+    "candidate": {"kx": 0.07700207063518585, "kz": 18.540528795200455},
+    "fem8": {"kx": 0.07694088315181269, "kz": 18.534765249145636},
+    "fem10": {"kx": 0.07694109162040064, "kz": 18.53418507586823}
+  },
+  {
+    "case": "sn-air-ref-25",
+    "input": {
+      "type": "bga", "diameter_um": 850, "height_um": 765, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.07354652769956392, "kz": 13.79478219197277},
+    "candidate": {"kx": 0.07351527990155748, "kz": 13.794930891837828},
+    "fem8": {"kx": 0.07346661643021338, "kz": 13.792315863878287},
+    "fem10": {"kx": 0.07346701206397477, "kz": 13.791081127181734}
+  },
+  {
+    "case": "sn-air-ref-26",
+    "input": {
+      "type": "bga", "diameter_um": 900, "height_um": 315, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.11999634145163778, "kz": 30.81166469291861},
+    "candidate": {"kx": 0.12008112100925661, "kz": 30.81166706576222},
+    "fem8": {"kx": 0.11996957453515639, "kz": 30.8117511574496},
+    "fem10": {"kx": 0.11996993348565066, "kz": 30.81173908528996}
+  },
+  {
+    "case": "sn-air-ref-27",
+    "input": {
+      "type": "bga", "diameter_um": 900, "height_um": 495, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.10807559383348914, "kz": 27.975151544527208},
+    "candidate": {"kx": 0.1080049148956159, "kz": 27.97517686880386},
+    "fem8": {"kx": 0.10788313014741809, "kz": 27.97371611104892},
+    "fem10": {"kx": 0.10788342471227594, "kz": 27.973610111721438}
+  },
+  {
+    "case": "sn-air-ref-28",
+    "input": {
+      "type": "bga", "diameter_um": 900, "height_um": 630, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.09933911827857146, "kz": 24.352898932424498},
+    "candidate": {"kx": 0.0991987947052865, "kz": 24.352972990286816},
+    "fem8": {"kx": 0.09910650432319767, "kz": 24.347991435077724},
+    "fem10": {"kx": 0.09910684729401233, "kz": 24.347674563971207}
+  },
+  {
+    "case": "sn-air-ref-29",
+    "input": {
+      "type": "bga", "diameter_um": 900, "height_um": 720, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.09384020645775895, "kz": 20.78246056665186},
+    "candidate": {"kx": 0.09374751878722813, "kz": 20.78259339589919},
+    "fem8": {"kx": 0.09367885828611588, "kz": 20.77611637937248},
+    "fem10": {"kx": 0.09367933639881218, "kz": 20.7754660293432}
+  },
+  {
+    "case": "sn-air-ref-30",
+    "input": {
+      "type": "bga", "diameter_um": 900, "height_um": 810, "pitch_um": 1000, "metal": "solder", "base": "matrix",
+      "materials": {
+        "solder": {"k_w_mk": 50.9, "density_kg_m3": 8400, "specific_heat_j_kgk": 150},
+        "matrix": {"k_w_mk": 0.0261, "density_kg_m3": 1.1614, "specific_heat_j_kgk": 1007}
+      }
+    },
+    "baseline": {"kx": 0.08866724280729459, "kz": 15.461935216148248},
+    "candidate": {"kx": 0.08869604465035716, "kz": 15.462131982488652},
+    "fem8": {"kx": 0.0886445202557686, "kz": 15.459179871332507},
+    "fem10": {"kx": 0.08864535090187134, "kz": 15.45779585252382}
+  }
+]

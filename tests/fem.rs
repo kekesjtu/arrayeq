@@ -1,137 +1,134 @@
-//! 在同一几何和端面条件下，用独立 FEM 解对照快速算法和内置单胞求解器。
-//! 夹具只带几何、材料导热率与 FEM 数值。边界条件见 docs/reference/README.md。
+//! 三类夹具共用 CLI 的输入格式，以网格 10 为数值参照。
 
-use arrayeq::{Properties, calculate};
+use arrayeq::{Config, FemOptions, LayerType, Method, equivalent};
 use serde::Deserialize;
-use serde_json::{Value, json};
 
-#[derive(Default)]
-struct Errors {
-    sum: f64,
-    max: f64,
-    n: usize,
+#[path = "fem/sweep.rs"]
+mod sweep;
+
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
+struct Conductivity {
+    kx: f64,
+    kz: f64,
 }
 
-impl Errors {
-    fn add(&mut self, predicted: f64, fem: f64) {
-        let pct = (predicted / fem - 1.0).abs() * 100.0;
-        self.max = self.max.max(pct);
-        self.sum += pct;
-        self.n += 1;
+#[derive(Deserialize)]
+struct CellCase {
+    case: String,
+    input: Config,
+    baseline: Conductivity,
+    candidate: Conductivity,
+    fem8: Conductivity,
+    fem10: Conductivity,
+}
+
+fn cells() -> impl Iterator<Item = CellCase> {
+    [
+        include_str!("fixtures/tsv.json"),
+        include_str!("fixtures/c4.json"),
+        include_str!("fixtures/bga.json"),
+    ]
+    .into_iter()
+    .flat_map(|data| serde_json::from_str::<Vec<CellCase>>(data).unwrap())
+}
+
+impl CellCase {
+    fn solve(&self, method: Method) -> Conductivity {
+        let mut cfg = self.input.clone();
+        cfg.method = method;
+        if method == Method::Fem {
+            cfg.fem = Some(FemOptions {
+                mesh: 8,
+                ..Default::default()
+            });
+        }
+        let out = equivalent(&cfg).unwrap_or_else(|err| panic!("{} {method:?}: {err}", self.case));
+        assert_eq!(out.kx, out.ky, "{}", self.case);
+        Conductivity {
+            kx: out.kx,
+            kz: out.kz,
+        }
     }
 
-    fn check(&self, label: &str, mean_limit: f64, max_limit: f64) {
-        let mean = self.sum / self.n as f64;
-        println!(
-            "{label}，{} 组，平均 {mean:.8}% ，最大 {:.8}%",
-            self.n, self.max
-        );
-        assert!(
-            mean < mean_limit && self.max < max_limit,
-            "{label} 超出目标偏差"
-        );
+    fn compare(&self, label: &str, actual: Conductivity, previous: Conductivity) {
+        for (axis, k, old, fine) in [
+            ("kx", actual.kx, previous.kx, self.fem10.kx),
+            ("kz", actual.kz, previous.kz, self.fem10.kz),
+        ] {
+            // 允许偏差比基线多 0.01 个百分点，也允许算法精度提高。
+            let error = (k / fine - 1.0).abs();
+            let limit = (old / fine - 1.0).abs() + 0.0001;
+            assert!(
+                error <= limit,
+                "{} {label} {axis}: 计算值 {k}，细网格 {fine}，相对偏差 {error} 超过 {limit}",
+                self.case
+            );
+        }
     }
 }
 
-fn solve(input: Value) -> Properties {
-    let out = calculate(&serde_json::to_vec(&input).unwrap()).unwrap();
-    assert_eq!(out.kx, out.ky);
-    out
-}
-
-fn tsv_cases() -> impl Iterator<Item = (Value, f64, f64)> {
-    #[derive(Deserialize)]
-    struct Sample {
-        d: f64,
-        t: f64,
-        p: f64,
-        kx: f64,
-        kz: f64,
-    }
-    let cases: Vec<Sample> = serde_json::from_str(include_str!("fixtures/tsv_fem.json")).unwrap();
-    cases.into_iter().map(|c| {
-        let input = json!({"type":"tsv","diameter_um":c.d,"liner_thickness_um":c.t,"pitch_um":c.p});
-        (input, c.kx, c.kz)
-    })
-}
-
+// 常规测试也运行少量显式求解，覆盖无衬层、薄壳、密排和两种截球基体。
 #[test]
-fn coated_tsv_against_conforming_fem() {
-    let (mut xy, mut z, mut mg) = (Errors::default(), Errors::default(), Errors::default());
-    for (mut input, kx, kz) in tsv_cases() {
-        let result = solve(input.clone());
-        xy.add(result.kx, kx);
-        z.add(result.kz, kz);
-        input["method"] = json!("mg");
-        mg.add(solve(input).kx, kx);
-    }
-    xy.check("TSV 四项多极展开", 0.004, 0.17);
-    z.check("TSV 面积并联", 0.000001, 0.000001);
-    mg.check("TSV 包覆圆柱 MG", 0.92, 22.1);
-}
-
-fn solder_cases() -> impl Iterator<Item = (Value, f64, f64)> {
-    #[derive(Deserialize)]
-    struct Sample {
-        d: f64,
-        p: f64,
-        h: f64,
-        ks: f64,
-        kb: f64,
-        kx: f64,
-        kz: f64,
-    }
-    let cases: Vec<Sample> =
-        serde_json::from_str(include_str!("fixtures/solder_fem.json")).unwrap();
-    cases.into_iter().map(|c| {
-        let input = json!({
-            "type":if c.kb<0.1 {"bga"} else {"c4"},
-            "diameter_um":c.d,"height_um":c.h,"pitch_um":c.p,
-            "metal":if c.ks==50.9 {"sn63"} else {"sac305"},
-            "base":if c.kb<0.1 {"air"} else if c.kb==0.2 {"li_uf"} else {"epoxy"}
+fn representative_cells_match_fine_mesh_and_preserve_storage() {
+    let cases: Vec<_> = cells().collect();
+    for name in [
+        "cu-si-cell-01",
+        "cu-si-cell-02",
+        "cu-si-ref-095",
+        "sn-uf-cell-01",
+        "sn-air-cell-01",
+    ] {
+        let sample = cases.iter().find(|s| s.case == name).unwrap();
+        let mut cfg = sample.input.clone();
+        let fast = equivalent(&cfg).unwrap();
+        cfg.method = Method::Fem;
+        cfg.fem = Some(FemOptions {
+            mesh: 4,
+            ..Default::default()
         });
-        (input, c.kx, c.kz)
-    })
-}
-
-#[test]
-fn solder_against_3d_fem() {
-    let (mut xy, mut z, mut mg) = (Errors::default(), Errors::default(), Errors::default());
-    for (mut input, kx, kz) in solder_cases() {
-        let result = solve(input.clone());
-        xy.add(result.kx, kx);
-        z.add(result.kz, kz);
-        input["method"] = json!("mg");
-        mg.add(solve(input).kx, kx);
+        let p = equivalent(&cfg).unwrap();
+        assert!((p.kx / sample.fem10.kx - 1.0).abs() < 0.001, "{name} kx");
+        assert!((p.kz / sample.fem10.kz - 1.0).abs() < 0.002, "{name} kz");
+        if cfg.kind == LayerType::Tsv {
+            assert!((p.kz / fast.kz - 1.0).abs() < 0.00001, "{name} 厚向并联");
+        } else {
+            for (method, limit) in [(Method::Closed, 0.002), (Method::Compact, 0.001)] {
+                let result = sample.solve(method);
+                assert!(
+                    (result.kx / sample.fem10.kx - 1.0).abs() < limit,
+                    "{name} {method:?} kx"
+                );
+                assert!(
+                    (result.kz / sample.fem10.kz - 1.0).abs() < limit,
+                    "{name} {method:?} kz"
+                );
+            }
+        }
+        assert_eq!(fast.density, p.density);
+        assert_eq!(fast.specific_heat, p.specific_heat);
     }
-    xy.check("焊点分片 Rayleigh", 2.18, 5.68);
-    z.check("焊点两界调和估计", 0.47, 2.26);
-    mg.check("焊点分片 MG", 3.87, 11.1);
 }
 
-fn run_cells(cases: impl Iterator<Item = (Value, f64, f64)>) -> (Errors, Errors) {
-    let (mut xy, mut z) = (Errors::default(), Errors::default());
-    for (mut input, kx, kz) in cases {
-        input["method"] = json!("fem");
-        let result = solve(input);
-        xy.add(result.kx, kx);
-        z.add(result.kz, kz);
+#[test]
+fn equivalent_layers_against_explicit_cells() {
+    for c in cells() {
+        let auto = c.solve(Method::Auto);
+        let expected = match c.input.kind {
+            LayerType::Tsv => Method::Multipole,
+            LayerType::C4 | LayerType::Bga => Method::Closed,
+        };
+        assert_eq!(auto, c.solve(expected), "{} 默认分派", c.case);
+        c.compare("auto", auto, c.baseline);
+        if c.input.kind == LayerType::Tsv {
+            c.compare("mg", c.solve(Method::Mg), c.candidate);
+        }
     }
-    (xy, z)
 }
 
 #[test]
-#[ignore = "104 组三维单胞，建议使用 release 模式"]
-fn cell_tsv_sweep() {
-    let (xy, z) = run_cells(tsv_cases());
-    xy.check("TSV 单胞 FEM 面内", 0.001, 0.02);
-    z.check("TSV 单胞 FEM 厚向", 0.0001, 0.0002);
-}
-
-#[test]
-#[ignore = "90 组三维单胞，建议使用 release 模式"]
-fn cell_solder_sweep() {
-    let (xy, z) = run_cells(solder_cases());
-    xy.check("焊点单胞 FEM 面内", 0.04, 0.08);
-    z.check("焊点单胞 FEM 厚向", 0.20, 0.75);
+#[ignore = "用网格 8 复算全部单胞，与网格 10 对照，建议使用 release 模式"]
+fn recompute_all_cells_at_mesh8() {
+    for c in cells() {
+        c.compare("fem8", c.solve(Method::Fem), c.fem8);
+    }
 }

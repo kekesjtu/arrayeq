@@ -1,4 +1,4 @@
-//! 内置单胞的物理约束和小规模独立算例。全参数扫描放在 fem.rs。
+//! 内置单胞的物理约束。显式单胞与细网格对照见 fem.rs。
 
 use arrayeq::{Config, FemOptions, Method, Properties, equivalent, parse};
 use serde_json::{Value, json};
@@ -47,25 +47,6 @@ fn tsv() -> Config {
 }
 
 #[test]
-fn coated_and_bare_cylinders_match_independent_fem_and_parallel_z() {
-    for (liner, pitch, x) in [
-        (1., 40., 114.366345),
-        (0., 40., 167.746584),
-        (1., 20., 41.978035),
-    ] {
-        let mut data = tsv();
-        data.liner_thickness_um = Some(liner);
-        data.pitch_um = Some(pitch);
-        let fast = equivalent(&data).unwrap();
-        let exact = cell(data, 4);
-        close(exact.kx, x, 0.001);
-        close(exact.kz, fast.kz, 0.00001);
-        assert_eq!(exact.density, fast.density);
-        assert_eq!(exact.specific_heat, fast.specific_heat);
-    }
-}
-
-#[test]
 fn straight_tsv_is_independent_of_height() {
     let reference = cell(tsv(), 4);
     for height in [10.0, 40.0, 100.0] {
@@ -74,32 +55,6 @@ fn straight_tsv_is_independent_of_height() {
         let result = cell(data, 4);
         close(result.kx, reference.kx, 1e-10);
         close(result.kz, reference.kz, 1e-10);
-    }
-}
-
-#[test]
-fn curved_joints_match_independent_tetrahedra_and_preserve_storage() {
-    for (case, x, z) in [
-        (
-            json!({"type":"c4","metal":"sn63","base":"li_uf",
-                "diameter_um":90,"height_um":70,"pitch_um":200}),
-            0.26242358,
-            5.61318011,
-        ),
-        (
-            json!({"type":"bga","metal":"sn63",
-                "diameter_um":800,"height_um":580,"pitch_um":1500}),
-            0.03871853,
-            8.29766981,
-        ),
-    ] {
-        let data = input(case);
-        let fast = equivalent(&data).unwrap();
-        let fine = cell(data, 4);
-        close(fine.kx, x, 0.001);
-        close(fine.kz, z, 0.002);
-        assert_eq!(fine.density, fast.density);
-        assert_eq!(fine.specific_heat, fast.specific_heat);
     }
 }
 
