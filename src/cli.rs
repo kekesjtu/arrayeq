@@ -15,7 +15,8 @@ use crate::{LayerType, Method, equivalent, parse};
 #[command(
     version,
     about = "从 TSV、C4 或 BGA 单层 JSON 计算 kx、ky、kz、density、specific_heat",
-    after_help = r#"默认使用快速算法。输入 JSON 中设置 "method": "fem" 即可求解单胞。
+    after_help = r#"满方阵 C4/BGA 默认使用 closed，可设置 "method": "compact" 或 "method": "fem" 对照。
+满方阵 TSV 默认使用 multipole。非满布或只给总数与面积时默认使用 mg。
 示例  arrayeq examples/c4_fem.json -o out/c4.json"#
 )]
 struct Args {

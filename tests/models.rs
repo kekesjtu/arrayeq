@@ -84,16 +84,83 @@ fn tsv_scale_and_height_are_irrelevant_for_intrinsic_k() {
 }
 
 #[test]
-fn li_microbump_uses_rayleigh_and_axial_bounds() {
+fn li_microbump_defaults_to_closed() {
     let mut input = li1();
     let out = solve(input.clone());
-    near(out.kx, 0.25813892406327676);
+    near(out.kx, 0.26246569943555154);
     near(out.ky, out.kx);
-    near(out.kz, 5.634340174706682);
+    near(out.kz, 5.608757625229007);
     near(out.density, 2044.361278441237);
     near(out.specific_heat, 747.858230134498);
-    input["method"] = json!("rayleigh");
+    input["method"] = json!("closed");
     same(out, solve(input));
+}
+
+#[test]
+fn joint_models_recover_uniform_material_and_first_order_volume_average() {
+    let mut input = json!({
+        "type":"c4","diameter_um":80,"pitch_um":100,"height_um":72,
+        "metal":"solder","base":"matrix","materials":{
+            "solder":{"k_w_mk":1.0,"density_kg_m3":7500,"specific_heat_j_kgk":230},
+            "matrix":{"k_w_mk":1.0,"density_kg_m3":1200,"specific_heat_j_kgk":1100}
+        }
+    });
+    let delta = 1e-5;
+    let fraction = FRAC_PI_4 * 0.8_f64.powi(2) * (1.0 - 0.9_f64.powi(2) / 3.0);
+    for method in ["auto", "closed", "compact"] {
+        input["method"] = json!(method);
+        input["materials"]["solder"]["k_w_mk"] = json!(1.0);
+        let uniform = solve(input.clone());
+        assert_eq!((uniform.kx, uniform.ky, uniform.kz), (1.0, 1.0, 1.0));
+        input["materials"]["solder"]["k_w_mk"] = json!(1.0 + delta);
+        let weak = solve(input.clone());
+        for k in [weak.kx, weak.kz] {
+            let difference = 1.0 + delta * fraction - k;
+            assert!(
+                difference > 0.0 && difference < delta * delta,
+                "{method} {k}"
+            );
+        }
+        assert_eq!(weak.kx, weak.ky);
+        assert_eq!(weak.density, uniform.density);
+        assert_eq!(weak.specific_heat, uniform.specific_heat);
+    }
+}
+
+#[test]
+fn closed_thin_joint_has_the_transverse_and_axial_limits_of_a_cylinder() {
+    let mut input = json!({
+        "type":"c4","method":"closed","diameter_um":60,"pitch_um":200,"height_um":0.00006,
+        "metal":"solder","base":"matrix","materials":{
+            "solder":{"k_w_mk":36,"density_kg_m3":10750,"specific_heat_j_kgk":142},
+            "matrix":{"k_w_mk":0.8,"density_kg_m3":1210,"specific_heat_j_kgk":1172}
+        }
+    });
+    let disk = solve(input.clone());
+    // 用独立的四项圆柱多极展开核对薄层极限。此处选择稀疏阵列，使高阶余项很小。
+    input["type"] = json!("tsv");
+    input["method"] = json!("multipole");
+    input["liner_thickness_um"] = json!(0);
+    let cylinder = solve(input);
+    near(disk.kx, cylinder.kx);
+    near(disk.kz, cylinder.kz);
+}
+
+#[test]
+fn reduced_models_preserve_scale_and_heat_storage() {
+    let mut cfg = parse(&serde_json::to_vec(&li1()).unwrap()).unwrap();
+    let original = equivalent(&cfg).unwrap();
+    for method in [Method::Closed, Method::Compact] {
+        cfg.method = method;
+        let p = equivalent(&cfg).unwrap();
+        assert_eq!(p.density, original.density);
+        assert_eq!(p.specific_heat, original.specific_heat);
+        let mut scaled = cfg.clone();
+        scaled.diameter_um *= 8.0;
+        scaled.height_um = scaled.height_um.map(|x| 8.0 * x);
+        scaled.pitch_um = scaled.pitch_um.map(|x| 8.0 * x);
+        same(p, equivalent(&scaled).unwrap());
+    }
 }
 
 #[test]
@@ -101,8 +168,10 @@ fn fan_bga_and_user_defined_materials() {
     let mut input =
         json!({"type":"bga","diameter_um":800,"pitch_um":1500,"height_um":580,"metal":"sn63"});
     let fan = solve(input.clone());
-    near(fan.kx, 0.03799810535053072);
-    near(fan.kz, 8.313243831537298);
+    near(fan.kx, 0.038731366359217916);
+    near(fan.kz, 8.293871368644835);
+    input["method"] = json!("closed");
+    same(fan, solve(input.clone()));
     input["metal"] = json!("焊料");
     input["materials"] =
         json!({"焊料":{"k_w_mk":50.9,"density_kg_m3":8400,"specific_heat_j_kgk":150}});
@@ -126,15 +195,22 @@ fn bga_heat_storage_uses_the_truncated_sphere_volume() {
 #[test]
 fn unknown_layout_and_incomplete_population_switch_to_mg() {
     // 100 个 / 64 mm² 对应 800 µm 的有效节距。
-    let count =
-        solve(json!({"type":"bga","diameter_um":500,"count":100,"area_mm2":64,"height_um":400}));
-    let pitch =
-        solve(json!({"type":"bga","diameter_um":500,"pitch_um":800,"height_um":400,"method":"mg"}));
-    same(count, pitch);
-    let partial = solve(
-        json!({"type":"bga","diameter_um":500,"pitch_um":600,"occupancy":0.5625,"height_um":400}),
-    );
-    same(count, partial);
+    for kind in ["c4", "bga"] {
+        let mut pitch = json!({"type":kind,"diameter_um":500,"pitch_um":800,"height_um":400});
+        pitch["method"] = json!("closed");
+        let closed = solve(pitch.clone());
+        pitch["method"] = json!("auto");
+        pitch["occupancy"] = json!(1.0);
+        same(solve(pitch.clone()), closed);
+
+        pitch["method"] = json!("mg");
+        let mg = solve(pitch);
+        let count =
+            json!({"type":kind,"diameter_um":500,"count":100,"area_mm2":64,"height_um":400});
+        let partial = json!({"type":kind,"diameter_um":500,"pitch_um":600,"occupancy":0.5625,"height_um":400});
+        same(solve(count), mg);
+        same(solve(partial), mg);
+    }
     let mut m = tsv();
     m["method"] = json!("mg");
     same(
@@ -206,6 +282,7 @@ fn uniform_material_limit_and_named_overrides() {
 fn comparison_methods_follow_their_distinct_heat_paths() {
     let mut config = parse(&serde_json::to_vec(&li1()).unwrap()).unwrap();
     for (method, x, z) in [
+        (Method::Rayleigh, 0.25813892406327676, 5.634340174706682),
         (Method::Mg, 0.258131011148763, 5.63434017470668),
         (
             Method::SeriesParallel,
@@ -236,10 +313,16 @@ fn comparison_methods_follow_their_distinct_heat_paths() {
 #[test]
 fn thin_and_small_contact_limits_stay_physical() {
     for h in [1e-7, 1., 99., 99.99999] {
-        let input = json!({"type":"bga","diameter_um":100,"height_um":h,"pitch_um":200});
-        let result = solve(input);
         let volume_bound = 0.0261 + (58.7 - 0.0261) * FRAC_PI_4 * 0.25 * (1. - h * h / 30000.);
-        assert!((0.0261..=58.7).contains(&result.kx));
-        assert!(result.kz >= 0.0261 && result.kz <= volume_bound * (1. + 1e-12));
+        for method in ["auto", "compact", "closed"] {
+            let result = solve(json!({"type":"bga","diameter_um":100,"height_um":h,
+                                      "pitch_um":200,"method":method}));
+            for k in [result.kx, result.kz] {
+                assert!(
+                    k >= 0.0261 && k <= volume_bound * (1. + 1e-12),
+                    "{method} {h} {k}"
+                );
+            }
+        }
     }
 }

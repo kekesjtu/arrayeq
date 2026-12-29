@@ -27,6 +27,8 @@ fn conductivity(g: Geometry, p: Phases, method: Method, parallel: f64) -> Result
     let xy = match method {
         Method::Multipole => tsv::multipole(g, p),
         Method::Rayleigh => solder::rayleigh(g, p),
+        Method::Closed => return solder::closed::conductivity(g, p),
+        Method::Compact => return solder::compact::conductivity(g, p),
         Method::Mg if is_tsv => tsv::coated_mg(g, p),
         Method::Mg => solder::sliced_mg(g, p),
         Method::SeriesParallel | Method::ParallelSeries | Method::Li2022 => {

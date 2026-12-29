@@ -65,6 +65,27 @@ fn pipe_accepts_bom_and_emits_only_five_named_numbers() {
 }
 
 #[test]
+fn full_square_solder_defaults_to_closed() {
+    for kind in ["c4", "bga"] {
+        let mut input = serde_json::json!({
+            "type":kind, "pitch_um":200, "diameter_um":90, "height_um":70
+        });
+        let run = |config: &Value| pipe(&["-"], &serde_json::to_vec(config).unwrap());
+        let default = run(&input);
+        success(&default);
+        let baseline = properties(&default.stdout);
+        for method in ["auto", "closed"] {
+            input["method"] = serde_json::json!(method);
+            let output = run(&input);
+            success(&output);
+            assert_eq!(properties(&output.stdout), baseline, "{kind} {method}");
+        }
+        input["method"] = serde_json::json!("ritz");
+        failure(&run(&input), "method");
+    }
+}
+
+#[test]
 fn omitted_liner_warns_without_polluting_json() {
     let out = pipe(&["-"], br#"{"type":"tsv","diameter_um":16,"pitch_um":40}"#);
     assert!(out.status.success());

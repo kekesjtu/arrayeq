@@ -4,7 +4,7 @@
 
 ## 1　如何调用
 
-对原有 TSV、C4 或 BGA 输入，增加一项 `"method": "fem"` 即可。省略 `method` 继续使用快速算法。两种方式共用几何、材料、密度和比热。程序在内存中建网并求解，不需要材料分布图、网格文件、Python 或外部有限元软件。
+对原有 TSV、C4 或 BGA 输入，增加一项 `"method": "fem"` 即可。省略 `method` 时，满方阵 TSV 使用 `multipole`，满方阵 C4、BGA 使用 `closed`。两种方式共用几何、材料、密度和比热。程序在内存中建网并求解，不需要材料分布图、网格文件、Python 或外部有限元软件。
 
 ```json
 {
@@ -119,7 +119,7 @@ cfg.fem = Some(arrayeq::FemOptions {
     mesh: 8,
     relative_tolerance: Some(0.005),
 });
-let refined = arrayeq::fem::solve(&cfg)?;
+let fine = arrayeq::fem::solve(&cfg)?;
 ```
 
 `arrayeq::fem::solve` 显式选用单胞求解器，保留原配置的 `method`。统一分派接口 `arrayeq::equivalent` 按 `cfg.method` 执行，设置 `cfg.fem` 时需要同时设为 `arrayeq::Method::Fem`。

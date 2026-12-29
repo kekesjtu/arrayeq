@@ -1,8 +1,26 @@
 //! 上下等大接触圆的截球。u 为距中面到端面的归一化高度。
 
+pub(crate) mod closed;
+pub(crate) mod compact;
+
 use crate::geometry::Geometry;
 use crate::material::Phases;
 use crate::math::{Network, chord_network, contrast, gauss16, integrate};
+use std::f64::consts::{FRAC_PI_4, PI};
+
+const ZETA3: f64 = 1.2020569031595942;
+
+/// 绝热侧壁截球的厚向形状因子。匹配薄层展开至 t⁴ 和小接触圆的扩散热阻。
+/// 只与高径比有关，系数来自级数和两端渐近条件。
+fn isolated(t: f64) -> f64 {
+    const P0: f64 = 1.0 - FRAC_PI_4;
+    const P2: f64 = 17.0 / 24.0 - FRAC_PI_4;
+    const P3: f64 = 4.0 * ZETA3 / (PI * PI * PI);
+    const P4: f64 = 107.0 / 180.0 - FRAC_PI_4;
+    let c = ((1.0 - t) * (1.0 + t)).sqrt();
+    let regular = P0 + t * t * (P2 + P3 * t / (1.0 - P4 / P3 * t));
+    (FRAC_PI_4 / c - 0.25 * c.ln() + c * regular).recip()
+}
 
 fn atanh_over_x(x: f64) -> f64 {
     if x == 0.0 { 1.0 } else { x.atanh() / x }

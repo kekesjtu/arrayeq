@@ -24,9 +24,15 @@ pub enum LayerType {
 #[derive(Debug, Clone, Copy, Default, Deserialize, PartialEq, Eq)]
 #[serde(variant_identifier, rename_all = "snake_case")]
 pub enum Method {
+    /// 满方阵 TSV 用 Multipole，满方阵 C4/BGA 用 Closed，其余布局用 Mg。
     #[default]
     Auto,
+    /// 显式求解三维单胞，两方向共用同一几何和材料。
     Fem,
+    /// 满方阵 C4/BGA 的默认闭式近似，运行时仅需标量运算和有限和。
+    Closed,
+    /// 满方阵 C4/BGA 的小矩阵对照法，最大分解阶数为 5。
+    Compact,
     Multipole,
     Rayleigh,
     Mg,
