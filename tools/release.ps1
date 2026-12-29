@@ -17,7 +17,7 @@ try {
     Copy-Item -LiteralPath $binary -Destination (Join-Path $release 'arrayeq.exe') -Force
 
     $sources = @('AGENTS.md', 'README.md', 'Cargo.toml', 'Cargo.lock', '.gitignore', 'release\arrayeq.exe')
-    $sources += Get-ChildItem -LiteralPath 'src','tests','tools','examples','cases','docs' -File -Recurse |
+    $sources += Get-ChildItem -LiteralPath 'src','tests','benches','tools','examples','cases','docs' -File -Recurse |
         ForEach-Object { $_.FullName.Substring($root.Length + 1) }
 
     $temp = Join-Path $release ([IO.Path]::GetRandomFileName())
